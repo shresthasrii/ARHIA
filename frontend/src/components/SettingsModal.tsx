@@ -104,34 +104,34 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-fade-in">
-      <div className="w-full max-w-lg glass-panel border border-cyan-500/30 rounded-2xl p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
-        <div className="flex items-center justify-between pb-3 border-b border-slate-700/60">
-          <div className="flex items-center gap-2 text-aura-cyan">
-            <Settings className="w-5 h-5" />
-            <h2 className="text-base font-bold text-slate-100">ARHIEA System & AI Settings</h2>
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
+      <div className="w-full max-w-lg glass-panel border border-neutral-800 rounded-2xl p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+        <div className="flex items-center justify-between pb-3 border-b border-neutral-800">
+          <div className="flex items-center gap-2 text-neutral-200">
+            <Settings className="w-5 h-5 text-red-500" />
+            <h2 className="text-base font-bold text-neutral-100">ARHIA System & AI Settings</h2>
           </div>
-          <button onClick={onClose} className="p-1 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition">
+          <button onClick={onClose} className="p-1 rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-800 transition">
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Frontier AI Banner */}
-        <div className="p-3.5 rounded-xl bg-gradient-to-r from-cyan-950/70 to-indigo-950/70 border border-cyan-500/30 text-slate-200 text-xs space-y-1.5 shadow-sm">
-          <div className="flex items-center gap-1.5 font-bold text-cyan-300 text-[11px]">
-            <Sparkles className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+        <div className="p-3.5 rounded-xl bg-gradient-to-r from-neutral-900 to-red-950/40 border border-neutral-800 text-neutral-200 text-xs space-y-1.5 shadow-sm">
+          <div className="flex items-center gap-1.5 font-bold text-red-400 text-[11px]">
+            <Sparkles className="w-3.5 h-3.5 text-red-400 shrink-0" />
             <span>Multi-AI Generative Intelligence</span>
           </div>
-          <p className="text-[11px] text-slate-300 leading-relaxed">
-            ARHIEA supports <strong>Google Gemini</strong>, <strong>Claude 3.5</strong>, <strong>GPT-4o</strong>, <strong>DeepSeek R1</strong>, and <strong>Llama 3.3</strong>. If no key is entered, the high-speed <strong>Autonomous Open Knowledge Engine</strong> provides complete answers automatically.
+          <p className="text-[11px] text-neutral-400 leading-relaxed">
+            ARHIA supports <strong className="text-neutral-200">Google Gemini</strong>, <strong className="text-neutral-200">Claude 3.5</strong>, <strong className="text-neutral-200">GPT-4o</strong>, <strong className="text-neutral-200">DeepSeek R1</strong>, and <strong className="text-neutral-200">Llama 3.3</strong>. If no key is entered, the high-speed <strong className="text-neutral-200">Autonomous Open Knowledge Engine</strong> answers automatically.
           </p>
         </div>
 
         <form onSubmit={handleSave} className="space-y-4 text-xs">
           {/* Gemini API Key */}
           <div className="space-y-1.5">
-            <label className="flex items-center gap-1.5 font-semibold text-slate-300">
-              <Key className="w-3.5 h-3.5 text-cyan-400" />
+            <label className="flex items-center gap-1.5 font-semibold text-neutral-300">
+              <Key className="w-3.5 h-3.5 text-red-400" />
               <span>Google Gemini API Key (AI Studio)</span>
             </label>
             <input
@@ -139,17 +139,17 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
               placeholder="AIzaSy..."
               value={geminiKey}
               onChange={(e) => setGeminiKey(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-aura-cyan"
+              className="w-full px-3 py-2 rounded-lg bg-neutral-950 border border-neutral-700 text-neutral-100 placeholder-neutral-600 focus:outline-none focus:border-red-500"
             />
-            <p className="text-[10px] text-slate-400">
-              Get a free API key at <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noreferrer" className="text-cyan-400 underline">aistudio.google.com</a>.
+            <p className="text-[10px] text-neutral-500">
+              Get a free API key at <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noreferrer" className="text-red-400 underline">aistudio.google.com</a>.
             </p>
           </div>
 
           {/* OpenRouter API Key */}
           <div className="space-y-1.5">
-            <label className="flex items-center gap-1.5 font-semibold text-slate-300">
-              <Key className="w-3.5 h-3.5 text-indigo-400" />
+            <label className="flex items-center gap-1.5 font-semibold text-neutral-300">
+              <Key className="w-3.5 h-3.5 text-neutral-400" />
               <span>OpenRouter API Key (For Claude, GPT-4o, DeepSeek, Llama)</span>
             </label>
             <input
@@ -157,14 +157,14 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
               placeholder="sk-or-v1-..."
               value={apiKey}
               onChange={(e) => setApiKey(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-aura-cyan"
+              className="w-full px-3 py-2 rounded-lg bg-neutral-950 border border-neutral-700 text-neutral-100 placeholder-neutral-600 focus:outline-none focus:border-red-500"
             />
           </div>
 
           {/* Model Selector */}
           <div className="space-y-1.5">
-            <label className="flex items-center gap-1.5 font-semibold text-slate-300">
-              <Cpu className="w-3.5 h-3.5 text-cyan-400" />
+            <label className="flex items-center gap-1.5 font-semibold text-neutral-300">
+              <Cpu className="w-3.5 h-3.5 text-red-400" />
               <span>AI Model Selection</span>
             </label>
             <select
@@ -174,7 +174,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                 setModel(val);
                 setIsCustomModel(val === 'custom');
               }}
-              className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 focus:outline-none focus:border-aura-cyan"
+              className="w-full px-3 py-2 rounded-lg bg-neutral-950 border border-neutral-700 text-neutral-100 focus:outline-none focus:border-red-500"
             >
               <option value="google/gemini-2.5-flash">Gemini 2.5 Flash (Fast, High Quality)</option>
               <option value="google/gemini-2.5-pro">Gemini 2.5 Pro (Deep Complex Reasoning)</option>
@@ -193,7 +193,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                 placeholder="e.g. meta-llama/llama-3.1-405b-instruct or ollama/mistral"
                 value={customModel}
                 onChange={(e) => setCustomModel(e.target.value)}
-                className="w-full mt-1.5 px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400 font-mono text-xs"
+                className="w-full mt-1.5 px-3 py-2 rounded-lg bg-neutral-950 border border-neutral-700 text-neutral-100 placeholder-neutral-600 focus:outline-none focus:border-red-500 font-mono text-xs"
               />
             )}
           </div>
@@ -204,58 +204,58 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
               type="button"
               onClick={handleTestAI}
               disabled={isTesting}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-medium border border-cyan-500/30 transition disabled:opacity-50"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-300 text-xs font-medium border border-neutral-700 hover:border-red-500/50 transition disabled:opacity-50"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isTesting ? 'animate-spin' : ''}`} />
               <span>{isTesting ? 'Testing...' : 'Test AI Connection'}</span>
             </button>
             {testStatus && (
-              <p className="mt-1 text-[11px] text-slate-300 font-mono bg-slate-950/60 p-2 rounded-lg border border-slate-800">
+              <p className="mt-1 text-[11px] text-neutral-300 font-mono bg-neutral-950 p-2 rounded-lg border border-neutral-800">
                 {testStatus}
               </p>
             )}
           </div>
 
           {/* Privacy Toggles */}
-          <div className="space-y-2 pt-2 border-t border-slate-700/60">
-            <h3 className="font-semibold text-slate-300 uppercase tracking-wider text-[10px]">Privacy & Permissions</h3>
+          <div className="space-y-2 pt-2 border-t border-neutral-800">
+            <h3 className="font-semibold text-neutral-400 uppercase tracking-wider text-[10px]">Privacy & Permissions</h3>
 
-            <div className="flex items-center justify-between p-2 rounded-lg bg-slate-900/60 border border-slate-800">
-              <div className="flex items-center gap-2">
-                <Eye className="w-4 h-4 text-cyan-400" />
+            <div className="flex items-center justify-between p-2 rounded-lg bg-neutral-900 border border-neutral-800">
+              <div className="flex items-center gap-2 text-neutral-300">
+                <Eye className="w-4 h-4 text-red-400" />
                 <span>Camera Access</span>
               </div>
               <input
                 type="checkbox"
                 checked={cameraEnabled}
                 onChange={(e) => setCameraEnabled(e.target.checked)}
-                className="w-4 h-4 rounded border-slate-700 text-aura-cyan focus:ring-0"
+                className="w-4 h-4 rounded border-neutral-700 text-red-600 focus:ring-0"
               />
             </div>
 
-            <div className="flex items-center justify-between p-2 rounded-lg bg-slate-900/60 border border-slate-800">
-              <div className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-blue-400" />
+            <div className="flex items-center justify-between p-2 rounded-lg bg-neutral-900 border border-neutral-800">
+              <div className="flex items-center gap-2 text-neutral-300">
+                <MapPin className="w-4 h-4 text-neutral-400" />
                 <span>Location Access (For Maps Navigation)</span>
               </div>
               <input
                 type="checkbox"
                 checked={locationEnabled}
                 onChange={(e) => setLocationEnabled(e.target.checked)}
-                className="w-4 h-4 rounded border-slate-700 text-aura-cyan focus:ring-0"
+                className="w-4 h-4 rounded border-neutral-700 text-red-600 focus:ring-0"
               />
             </div>
 
-            <div className="flex items-center justify-between p-2 rounded-lg bg-slate-900/60 border border-slate-800">
-              <div className="flex items-center gap-2">
-                <Globe className="w-4 h-4 text-purple-400" />
-                <span>Daily Routine Learning (SIH)</span>
+            <div className="flex items-center justify-between p-2 rounded-lg bg-neutral-900 border border-neutral-800">
+              <div className="flex items-center gap-2 text-neutral-300">
+                <Globe className="w-4 h-4 text-neutral-400" />
+                <span>Daily Routine Learning</span>
               </div>
               <input
                 type="checkbox"
                 checked={learningEnabled}
                 onChange={(e) => setLearningEnabled(e.target.checked)}
-                className="w-4 h-4 rounded border-slate-700 text-aura-cyan focus:ring-0"
+                className="w-4 h-4 rounded border-neutral-700 text-red-600 focus:ring-0"
               />
             </div>
           </div>
@@ -267,17 +267,17 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
             </div>
           )}
 
-          <div className="flex justify-end gap-2 pt-2 border-t border-slate-700/60">
+          <div className="flex justify-end gap-2 pt-2 border-t border-neutral-800">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium transition"
+              className="px-4 py-2 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-300 font-medium transition"
             >
               Close
             </button>
             <button
               type="submit"
-              className="px-4 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-medium shadow-md transition active:scale-95"
+              className="px-4 py-2 rounded-lg bg-gradient-to-r from-red-700 to-red-600 hover:from-red-600 hover:to-red-500 text-white font-medium shadow-md transition active:scale-95"
             >
               Save Changes
             </button>

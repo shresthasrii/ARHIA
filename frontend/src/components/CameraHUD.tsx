@@ -421,13 +421,13 @@ export const CameraHUD: React.FC<CameraHUDProps> = ({
     const n = name.toLowerCase();
     if (n.includes('person') || n.includes('human') || n.includes('face')) {
       return {
-        border: 'border-cyan-400',
-        cornerBorder: 'border-cyan-300',
-        bg: 'bg-cyan-950/90',
-        tint: 'bg-cyan-500/10',
-        text: 'text-cyan-300',
-        badgeBorder: 'border-cyan-500/50',
-        bar: 'bg-cyan-400',
+        border: 'border-red-500',
+        cornerBorder: 'border-red-400',
+        bg: 'bg-red-950/90',
+        tint: 'bg-red-500/10',
+        text: 'text-red-300',
+        badgeBorder: 'border-red-500/50',
+        bar: 'bg-red-500',
         icon: '👤',
         categoryTag: 'HUMAN',
         glow: 'shadow-[0_0_20px_rgba(6,182,212,0.45)]'
@@ -444,13 +444,13 @@ export const CameraHUD: React.FC<CameraHUDProps> = ({
       n.includes('screen')
     ) {
       return {
-        border: 'border-emerald-400',
-        cornerBorder: 'border-emerald-300',
-        bg: 'bg-emerald-950/90',
+        border: 'border-red-500',
+        cornerBorder: 'border-red-400',
+        bg: 'bg-red-950/90',
         tint: 'bg-emerald-500/10',
-        text: 'text-emerald-300',
-        badgeBorder: 'border-emerald-500/50',
-        bar: 'bg-emerald-400',
+        text: 'text-neutral-200',
+        badgeBorder: 'border-neutral-600/50',
+        bar: 'bg-red-500',
         icon: n.includes('phone') || n.includes('mobile') || n.includes('cell') ? '📱' : n.includes('remote') ? '📺' : '💻',
         categoryTag: 'DEVICE',
         glow: 'shadow-[0_0_20px_rgba(16,185,129,0.45)]'
@@ -472,13 +472,13 @@ export const CameraHUD: React.FC<CameraHUDProps> = ({
     }
     if (n.includes('pillow') || n.includes('cushion') || n.includes('bed') || n.includes('sofa') || n.includes('chair')) {
       return {
-        border: 'border-purple-400',
-        cornerBorder: 'border-purple-300',
-        bg: 'bg-purple-950/90',
+        border: 'border-neutral-500',
+        cornerBorder: 'border-neutral-400',
+        bg: 'bg-neutral-900/90',
         tint: 'bg-purple-500/10',
-        text: 'text-purple-300',
-        badgeBorder: 'border-purple-500/50',
-        bar: 'bg-purple-400',
+        text: 'text-neutral-200',
+        badgeBorder: 'border-neutral-600/50',
+        bar: 'bg-neutral-400',
         icon: '🛏️',
         categoryTag: 'FURNITURE',
         glow: 'shadow-[0_0_20px_rgba(168,85,247,0.45)]'
@@ -501,7 +501,7 @@ export const CameraHUD: React.FC<CameraHUDProps> = ({
     return {
       border: 'border-sky-400',
       cornerBorder: 'border-sky-300',
-      bg: 'bg-slate-900/95',
+      bg: 'bg-neutral-900/95',
       tint: 'bg-sky-500/10',
       text: 'text-sky-300',
       badgeBorder: 'border-sky-500/50',
@@ -519,27 +519,27 @@ export const CameraHUD: React.FC<CameraHUDProps> = ({
   // MINIMIZED DOCK BAR
   if (isMinimized) {
     return (
-      <div className="fixed right-6 bottom-20 z-30 flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-slate-900/95 border border-cyan-500/40 shadow-2xl backdrop-blur-xl animate-fade-in text-slate-200">
+      <div className="fixed right-6 bottom-20 z-30 flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-neutral-900/95 border border-red-500/40 shadow-2xl backdrop-blur-xl animate-fade-in text-neutral-200">
         <span className="relative flex h-2.5 w-2.5">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-          <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-500"></span>
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
+          <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
         </span>
-        <span className="text-xs font-bold tracking-wider text-slate-200 uppercase font-mono">Vision HUD</span>
+        <span className="text-xs font-bold tracking-wider text-neutral-200 uppercase font-mono">Vision HUD</span>
         {liveBoxes.length > 0 && (
-          <span className="text-[10px] bg-cyan-950/90 border border-cyan-500/40 text-cyan-300 px-2 py-0.5 rounded-full font-mono font-semibold">
+          <span className="text-[10px] bg-red-950/90 border border-red-500/40 text-red-300 px-2 py-0.5 rounded-full font-mono font-semibold">
             {liveBoxes.length} {liveBoxes.length === 1 ? 'Target' : 'Targets'}
           </span>
         )}
         <button
           onClick={() => setIsMinimized(false)}
-          className="p-1 rounded-lg text-slate-400 hover:text-cyan-300 hover:bg-slate-800 transition"
+          className="p-1 rounded-lg text-neutral-400 hover:text-red-300 hover:bg-neutral-800 transition"
           title="Restore Vision Window"
         >
           <Maximize2 className="w-4 h-4" />
         </button>
         <button
           onClick={onToggleCamera}
-          className="p-1 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-800 transition"
+          className="p-1 rounded-lg text-neutral-400 hover:text-rose-400 hover:bg-neutral-800 transition"
           title="Turn Off Camera"
         >
           <X className="w-4 h-4" />
@@ -554,7 +554,7 @@ export const CameraHUD: React.FC<CameraHUDProps> = ({
       {isExpanded && (
         <div
           onClick={() => setIsExpanded(false)}
-          className="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-40 animate-fade-in transition-opacity"
+          className="fixed inset-0 bg-neutral-950/80 backdrop-blur-md z-40 animate-fade-in transition-opacity"
         />
       )}
 
@@ -562,34 +562,34 @@ export const CameraHUD: React.FC<CameraHUDProps> = ({
       <div
         className={`transition-all duration-300 rounded-2xl border shadow-2xl overflow-hidden flex flex-col ${
           isExpanded
-            ? 'fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[960px] max-w-[95vw] max-h-[92vh] bg-slate-950/95 border-cyan-500/40 shadow-cyan-950/80'
-            : 'fixed right-6 bottom-20 z-30 w-[540px] sm:w-[620px] md:w-[680px] max-w-[calc(100vw-1.5rem)] bg-slate-900/95 border-slate-700/80 shadow-slate-950/90'
+            ? 'fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[960px] max-w-[95vw] max-h-[92vh] bg-neutral-950/95 border-red-500/40 shadow-red-950/80'
+            : 'fixed right-6 bottom-20 z-30 w-[540px] sm:w-[620px] md:w-[680px] max-w-[calc(100vw-1.5rem)] bg-neutral-900/95 border-neutral-700/80 shadow-neutral-950/90'
         }`}
       >
         {/* Hidden Canvas for High-Res Frame Capture */}
         <canvas ref={canvasRef} className="hidden" />
 
         {/* Top Header Bar */}
-        <div className="flex items-center justify-between px-4 py-2.5 bg-slate-950/95 border-b border-slate-800 flex-shrink-0">
+        <div className="flex items-center justify-between px-4 py-2.5 bg-neutral-950/95 border-b border-neutral-800 flex-shrink-0">
           <div className="flex items-center gap-2.5">
             <span className="relative flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-500"></span>
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
             </span>
             <div className="flex items-center gap-1.5">
-              <span className="text-xs font-bold tracking-wider text-slate-200 uppercase font-mono">
+              <span className="text-xs font-bold tracking-wider text-neutral-200 uppercase font-mono">
                 ARHIEA AR Vision
               </span>
               {isExpanded && (
-                <span className="text-[10px] bg-indigo-950/80 text-indigo-300 border border-indigo-500/30 px-1.5 py-0.5 rounded font-mono font-semibold">
+                <span className="text-[10px] bg-neutral-900/80 text-neutral-200 border border-neutral-600/30 px-1.5 py-0.5 rounded font-mono font-semibold">
                   Theater View
                 </span>
               )}
             </div>
 
             {showLiveDetection && liveBoxes.length > 0 && (
-              <span className="text-[11px] bg-emerald-950/90 border border-emerald-500/40 text-emerald-300 px-2 py-0.5 rounded-full font-mono font-bold flex items-center gap-1">
-                <Crosshair className="w-3 h-3 text-emerald-400 animate-spin-slow" />
+              <span className="text-[11px] bg-red-950/90 border border-neutral-600/40 text-neutral-200 px-2 py-0.5 rounded-full font-mono font-bold flex items-center gap-1">
+                <Crosshair className="w-3 h-3 text-red-400 animate-spin-slow" />
                 <span>{liveBoxes.length} {liveBoxes.length === 1 ? 'Target Locked' : 'Targets Locked'}</span>
               </span>
             )}
@@ -601,12 +601,12 @@ export const CameraHUD: React.FC<CameraHUDProps> = ({
               onClick={() => setShowLiveDetection(!showLiveDetection)}
               className={`px-2 py-1 rounded-lg text-xs font-mono font-semibold flex items-center gap-1 transition ${
                 showLiveDetection
-                  ? 'bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-900/60'
-                  : 'bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-700'
+                  ? 'bg-red-950/70 border border-neutral-600/40 text-neutral-200 hover:bg-red-950/60'
+                  : 'bg-neutral-800 text-neutral-400 hover:text-neutral-200 border border-neutral-700'
               }`}
               title={showLiveDetection ? 'Detection Overlays: ON' : 'Detection Overlays: OFF'}
             >
-              {showLiveDetection ? <Eye className="w-3.5 h-3.5 text-emerald-400" /> : <EyeOff className="w-3.5 h-3.5" />}
+              {showLiveDetection ? <Eye className="w-3.5 h-3.5 text-red-400" /> : <EyeOff className="w-3.5 h-3.5" />}
               <span className="hidden sm:inline">{showLiveDetection ? 'HUD Active' : 'HUD Muted'}</span>
             </button>
 
@@ -614,7 +614,7 @@ export const CameraHUD: React.FC<CameraHUDProps> = ({
             {availableDevices.length > 1 && (
               <button
                 onClick={handleCycleCamera}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-cyan-300 hover:bg-slate-800 border border-transparent hover:border-slate-700 transition"
+                className="p-1.5 rounded-lg text-neutral-400 hover:text-red-300 hover:bg-neutral-800 border border-transparent hover:border-neutral-700 transition"
                 title="Switch Camera Device"
               >
                 <SwitchCamera className="w-3.5 h-3.5" />
@@ -624,17 +624,17 @@ export const CameraHUD: React.FC<CameraHUDProps> = ({
             {/* Theater / Modal Expand Toggle */}
             <button
               onClick={() => setIsExpanded(!isExpanded)}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-cyan-300 hover:bg-slate-800 border border-transparent hover:border-slate-700 transition"
+              className="p-1.5 rounded-lg text-neutral-400 hover:text-red-300 hover:bg-neutral-800 border border-transparent hover:border-neutral-700 transition"
               title={isExpanded ? 'Exit Theater View' : 'Expand to Large Theater HUD'}
             >
-              {isExpanded ? <Minimize2 className="w-4 h-4 text-cyan-400" /> : <Maximize2 className="w-4 h-4" />}
+              {isExpanded ? <Minimize2 className="w-4 h-4 text-red-400" /> : <Maximize2 className="w-4 h-4" />}
             </button>
 
             {/* Minimize to Dock Toggle (only in standard view) */}
             {!isExpanded && (
               <button
                 onClick={() => setIsMinimized(true)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800 border border-transparent hover:border-slate-700 transition"
+                className="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-200 hover:bg-neutral-800 border border-transparent hover:border-neutral-700 transition"
                 title="Minimize to Floating Bar"
               >
                 <Minimize2 className="w-3.5 h-3.5" />
@@ -644,7 +644,7 @@ export const CameraHUD: React.FC<CameraHUDProps> = ({
             {/* Close Camera */}
             <button
               onClick={onToggleCamera}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-800 border border-transparent hover:border-slate-700 transition"
+              className="p-1.5 rounded-lg text-neutral-400 hover:text-rose-400 hover:bg-neutral-800 border border-transparent hover:border-neutral-700 transition"
               title="Close Camera"
             >
               <X className="w-4 h-4" />
@@ -656,21 +656,21 @@ export const CameraHUD: React.FC<CameraHUDProps> = ({
         <div className="p-3.5 space-y-3 overflow-y-auto max-h-[calc(92vh-60px)]">
           {/* Top Control Bar: Device Selector + Diagnostic Info */}
           <div className="flex items-center gap-2">
-            <div className="flex-1 flex items-center gap-2 px-3 py-1.5 bg-slate-950/90 rounded-xl border border-slate-800 text-[11px]">
-              <Video className="w-3.5 h-3.5 text-cyan-400 flex-shrink-0" />
+            <div className="flex-1 flex items-center gap-2 px-3 py-1.5 bg-neutral-950/90 rounded-xl border border-neutral-800 text-[11px]">
+              <Video className="w-3.5 h-3.5 text-red-400 flex-shrink-0" />
               <select
                 value={selectedDeviceId}
                 onChange={(e) => handleDeviceChange(e.target.value)}
-                className="bg-transparent text-slate-200 focus:outline-none w-full truncate text-[11px] font-medium cursor-pointer"
+                className="bg-transparent text-neutral-200 focus:outline-none w-full truncate text-[11px] font-medium cursor-pointer"
               >
                 {availableDevices.length > 0 ? (
                   availableDevices.map((d) => (
-                    <option key={d.deviceId} value={d.deviceId} className="bg-slate-900 text-slate-100 py-1">
+                    <option key={d.deviceId} value={d.deviceId} className="bg-neutral-900 text-neutral-100 py-1">
                       {d.isInbuilt ? `✓ ${d.label} (Integrated)` : d.label}
                     </option>
                   ))
                 ) : (
-                  <option value="" className="bg-slate-900 text-slate-400">
+                  <option value="" className="bg-neutral-900 text-neutral-400">
                     Integrated Camera
                   </option>
                 )}
@@ -681,8 +681,8 @@ export const CameraHUD: React.FC<CameraHUDProps> = ({
               onClick={() => setShowTargetDetails(!showTargetDetails)}
               className={`px-2.5 py-1.5 rounded-xl border text-[11px] font-mono flex items-center gap-1.5 transition ${
                 showTargetDetails
-                  ? 'bg-cyan-950/60 border-cyan-500/40 text-cyan-300'
-                  : 'bg-slate-950/90 border-slate-800 text-slate-400 hover:text-slate-200'
+                  ? 'bg-red-950/60 border-red-500/40 text-red-300'
+                  : 'bg-neutral-950/90 border-neutral-800 text-neutral-400 hover:text-neutral-200'
               }`}
               title="Toggle Detailed Spatial Tags"
             >
@@ -694,12 +694,14 @@ export const CameraHUD: React.FC<CameraHUDProps> = ({
           {/* Video Preview Box with Cybernetic AR Bounding Overlays */}
           <div
             style={{ aspectRatio: `${frameAspectRatio}` }}
-            className={`relative rounded-2xl overflow-hidden bg-black border border-slate-800 shadow-xl flex items-center justify-center w-full ${
+            className={`relative rounded-2xl overflow-hidden bg-black border border-neutral-800 shadow-xl flex items-center justify-center w-full ${
               isExpanded ? 'max-h-[620px]' : 'max-h-[460px]'
             }`}
           >
             {/* Native HTML5 Video Stream */}
-            <video
+            {/* Red scanning laser line */}
+              <div className="absolute inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-red-500 to-transparent scan-line pointer-events-none z-20 opacity-80" />
+              <video
               ref={setVideoRef}
               autoPlay
               playsInline
@@ -711,8 +713,8 @@ export const CameraHUD: React.FC<CameraHUDProps> = ({
             <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%)] bg-[length:100%_4px] opacity-35" />
 
             {/* Top HUD Telemetry Corner Overlays */}
-            <div className="absolute top-2.5 left-3 pointer-events-none z-10 flex items-center gap-2 text-[10px] font-mono text-cyan-400/80 bg-black/60 px-2 py-0.5 rounded backdrop-blur-sm border border-cyan-500/20">
-              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+            <div className="absolute top-2.5 left-3 pointer-events-none z-10 flex items-center gap-2 text-[10px] font-mono text-red-400/80 bg-black/60 px-2 py-0.5 rounded backdrop-blur-sm border border-red-500/20">
+              <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
               <span>YOLOv5m • LIVE_TRACK</span>
             </div>
 
@@ -770,7 +772,7 @@ export const CameraHUD: React.FC<CameraHUDProps> = ({
 
                         {/* Optional Spatial Location Tag */}
                         {showTargetDetails && box.location && (
-                          <span className="text-[9px] text-cyan-200 bg-cyan-950/80 border border-cyan-500/30 px-1 py-0.2 rounded uppercase font-semibold">
+                          <span className="text-[9px] text-red-200 bg-red-950/80 border border-red-500/30 px-1 py-0.2 rounded uppercase font-semibold">
                             {box.location}
                           </span>
                         )}
@@ -791,13 +793,13 @@ export const CameraHUD: React.FC<CameraHUDProps> = ({
 
             {/* Permission Prompt Box if blocked */}
             {permissionState === 'denied' && (
-              <div className="p-6 text-center space-y-3 bg-slate-950/90 rounded-2xl border border-rose-500/30 m-4">
+              <div className="p-6 text-center space-y-3 bg-neutral-950/90 rounded-2xl border border-rose-500/30 m-4">
                 <AlertCircle className="w-8 h-8 text-rose-400 mx-auto animate-bounce" />
-                <p className="text-sm text-slate-200 font-semibold">Camera Access Blocked or In Use</p>
-                <p className="text-xs text-slate-400">Ensure browser camera permission is allowed and no other app is locking the camera.</p>
+                <p className="text-sm text-neutral-200 font-semibold">Camera Access Blocked or In Use</p>
+                <p className="text-xs text-neutral-400">Ensure browser camera permission is allowed and no other app is locking the camera.</p>
                 <button
                   onClick={() => startWebcam()}
-                  className="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold flex items-center gap-2 mx-auto transition shadow-lg"
+                  className="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-semibold flex items-center gap-2 mx-auto transition shadow-lg"
                 >
                   <RefreshCw className="w-4 h-4" />
                   <span>Retry Camera Connection</span>
@@ -807,7 +809,7 @@ export const CameraHUD: React.FC<CameraHUDProps> = ({
 
             {/* Connecting Camera Spinner */}
             {permissionState === 'pending' && (
-              <div className="flex items-center gap-2.5 text-xs text-cyan-400 font-mono">
+              <div className="flex items-center gap-2.5 text-xs text-red-400 font-mono">
                 <RefreshCw className="w-4 h-4 animate-spin" />
                 <span>Synchronizing Neural Camera Stream...</span>
               </div>
@@ -815,9 +817,9 @@ export const CameraHUD: React.FC<CameraHUDProps> = ({
 
             {/* Non-intrusive Analysis Status Pill */}
             {isAnalyzing && permissionState === 'granted' && (
-              <div className="absolute top-3 left-1/2 -translate-x-1/2 bg-slate-900/95 border border-cyan-400/60 backdrop-blur-md px-4 py-1.5 rounded-full flex items-center gap-2 shadow-2xl animate-fade-in z-20">
-                <Sparkles className="w-4 h-4 text-cyan-400 animate-spin" />
-                <span className="text-xs font-bold text-cyan-200 font-mono">Analyzing visual scene...</span>
+              <div className="absolute top-3 left-1/2 -translate-x-1/2 bg-neutral-900/95 border border-red-500/60 backdrop-blur-md px-4 py-1.5 rounded-full flex items-center gap-2 shadow-2xl animate-fade-in z-20">
+                <Sparkles className="w-4 h-4 text-red-400 animate-spin" />
+                <span className="text-xs font-bold text-red-200 font-mono">Analyzing visual scene...</span>
               </div>
             )}
           </div>
@@ -825,12 +827,12 @@ export const CameraHUD: React.FC<CameraHUDProps> = ({
           {/* Interactive Live Target Matrix Strip */}
           {permissionState === 'granted' && liveBoxes.length > 0 && (
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-[11px] text-slate-400 font-mono px-1">
-                <span className="flex items-center gap-1 text-slate-300">
-                  <Radio className="w-3 h-3 text-cyan-400 animate-pulse" />
+              <div className="flex items-center justify-between text-[11px] text-neutral-400 font-mono px-1">
+                <span className="flex items-center gap-1 text-neutral-300">
+                  <Radio className="w-3 h-3 text-red-400 animate-pulse" />
                   <span>TRACKED TARGETS (Tap chip to ask ARHIEA)</span>
                 </span>
-                <span className="text-cyan-400 font-semibold">{liveBoxes.length} detected</span>
+                <span className="text-red-400 font-semibold">{liveBoxes.length} detected</span>
               </div>
 
               <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-thin">
@@ -847,12 +849,12 @@ export const CameraHUD: React.FC<CameraHUDProps> = ({
                       title={`Click to ask ARHIEA about this ${box.name}`}
                     >
                       <span>{style.icon}</span>
-                      <span className="uppercase font-bold text-slate-100">{box.name}</span>
-                      <span className="text-[10px] text-cyan-300 font-bold bg-black/60 px-1 py-0.2 rounded">
+                      <span className="uppercase font-bold text-neutral-100">{box.name}</span>
+                      <span className="text-[10px] text-red-300 font-bold bg-black/60 px-1 py-0.2 rounded">
                         {pct}%
                       </span>
                       {box.location && (
-                        <span className="text-[9px] text-slate-300 opacity-80">({box.location})</span>
+                        <span className="text-[9px] text-neutral-300 opacity-80">({box.location})</span>
                       )}
                     </button>
                   );
@@ -866,18 +868,18 @@ export const CameraHUD: React.FC<CameraHUDProps> = ({
             <button
               onClick={handleAnalyzeSurroundings}
               disabled={isAnalyzing || permissionState !== 'granted'}
-              className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-cyan-950/80 hover:bg-cyan-900/90 border border-cyan-500/40 text-cyan-300 text-xs font-bold tracking-wide transition shadow-lg active:scale-95 disabled:opacity-50 hover:shadow-cyan-900/30"
+              className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-red-950/80 hover:bg-red-900/90 border border-red-500/40 text-red-300 text-xs font-bold tracking-wide transition shadow-lg active:scale-95 disabled:opacity-50 hover:shadow-red-950/30"
             >
-              <Sparkles className="w-4 h-4 text-cyan-400" />
+              <Sparkles className="w-4 h-4 text-red-400" />
               <span>What do you see?</span>
             </button>
 
             <button
               onClick={handleCheckPerson}
               disabled={permissionState !== 'granted'}
-              className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-indigo-950/80 hover:bg-indigo-900/90 border border-indigo-500/40 text-indigo-300 text-xs font-bold tracking-wide transition shadow-lg active:scale-95 disabled:opacity-50 hover:shadow-indigo-900/30"
+              className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-neutral-900/80 hover:bg-neutral-900/90 border border-neutral-600/40 text-neutral-200 text-xs font-bold tracking-wide transition shadow-lg active:scale-95 disabled:opacity-50 hover:shadow-red-950/30"
             >
-              <UserCheck className="w-4 h-4 text-indigo-400" />
+              <UserCheck className="w-4 h-4 text-neutral-300" />
               <span>Person Check</span>
             </button>
           </div>

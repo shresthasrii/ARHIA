@@ -77,26 +77,26 @@ export const ChatView: React.FC<ChatViewProps> = ({
     <div className="flex-1 flex flex-col h-full overflow-hidden relative">
       {/* Live Speaking Subtitle Banner with Barge-in Interruption */}
       {state === 'SPEAKING' && lastAssistantMsg && (
-        <div className="absolute top-2 left-4 right-4 z-20 flex items-center justify-between p-3.5 rounded-2xl bg-cyan-950/90 border border-cyan-400/60 shadow-xl shadow-cyan-950/60 backdrop-blur-xl animate-fade-in">
+        <div className="absolute top-2 left-4 right-4 z-20 flex items-center justify-between p-3.5 rounded-2xl bg-red-950/90 border border-red-500/60 shadow-xl shadow-red-950/60 backdrop-blur-xl animate-fade-in">
           <div className="flex items-center gap-3 overflow-hidden">
-            <div className="p-2 rounded-xl bg-cyan-500/20 text-cyan-300 animate-pulse shrink-0">
+            <div className="p-2 rounded-xl bg-red-500/20 text-red-300 animate-pulse shrink-0">
               <Volume2 className="w-5 h-5" />
             </div>
             <div className="overflow-hidden">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-cyan-400 font-bold block">
-                ARHIEA Vocal Transmission
+              <span className="text-[10px] font-mono uppercase tracking-wider text-red-400 font-bold block">
+                ARHIA Voice Transmission
               </span>
-              <p className="text-xs sm:text-sm font-medium text-slate-100 truncate">
+              <p className="text-xs sm:text-sm font-medium text-neutral-100 truncate">
                 {lastAssistantMsg.content}
               </p>
             </div>
           </div>
           <button
             onClick={onBargeIn}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-500/25 hover:bg-rose-500/40 border border-rose-500/50 text-rose-300 text-xs font-bold tracking-wide transition shadow-sm active:scale-95 shrink-0"
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-neutral-900/90 hover:bg-neutral-800 border border-neutral-700 hover:border-red-500/50 text-neutral-200 text-xs font-bold tracking-wide transition shadow-sm active:scale-95 shrink-0"
             title="Interrupt speech (Barge-in)"
           >
-            <Square className="w-3.5 h-3.5 fill-rose-300" />
+            <Square className="w-3.5 h-3.5 fill-red-400 text-red-400" />
             <span>Interrupt</span>
           </button>
         </div>
@@ -105,13 +105,13 @@ export const ChatView: React.FC<ChatViewProps> = ({
       {/* Messages Scroll Area */}
       <div className="flex-1 overflow-y-auto px-4 py-4 space-y-5">
         {messages.length === 0 && (
-          <div className="h-full flex flex-col items-center justify-center text-center text-slate-500 text-xs py-8">
-            <div className="w-12 h-12 rounded-2xl bg-slate-900/60 border border-slate-800 flex items-center justify-center mb-3 text-cyan-400/60">
+          <div className="h-full flex flex-col items-center justify-center text-center text-neutral-500 text-xs py-8">
+            <div className="w-12 h-12 rounded-2xl bg-neutral-900/80 border border-neutral-800 flex items-center justify-center mb-3 text-red-400/80">
               <Terminal className="w-6 h-6" />
             </div>
-            <p className="text-slate-400 font-medium">Ready for your input.</p>
-            <p className="text-slate-500 text-[11px] mt-1">
-              Type a request, click the Core, or hold <span className="text-cyan-400 font-semibold">Spacebar</span> for voice.
+            <p className="text-neutral-300 font-medium">Ready for your query or command.</p>
+            <p className="text-neutral-500 text-[11px] mt-1">
+              Type a request, click the Core, or hold <span className="text-red-400 font-semibold">Spacebar</span> for voice.
             </p>
           </div>
         )}
@@ -123,10 +123,10 @@ export const ChatView: React.FC<ChatViewProps> = ({
           if (isAlert) {
             return (
               <div key={msg.id} className="flex justify-center my-2">
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-950/60 border border-amber-500/40 text-amber-300 text-xs font-mono shadow-sm">
-                  <ShieldCheck className="w-4 h-4 text-amber-400" />
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-red-950/60 border border-red-500/40 text-red-300 text-xs font-mono shadow-sm">
+                  <ShieldCheck className="w-4 h-4 text-red-400" />
                   <span>{msg.content}</span>
-                  <span className="text-[10px] text-amber-400/60 ml-1">{msg.timestamp}</span>
+                  <span className="text-[10px] text-red-400/70 ml-1">{msg.timestamp}</span>
                 </div>
               </div>
             );
@@ -143,8 +143,8 @@ export const ChatView: React.FC<ChatViewProps> = ({
               <div
                 className={`w-9 h-9 rounded-2xl flex items-center justify-center shrink-0 shadow-md transition-all ${
                   isUser
-                    ? 'bg-gradient-to-tr from-indigo-600 to-purple-600 border border-indigo-400/40 text-white'
-                    : 'bg-gradient-to-tr from-cyan-600 to-blue-600 border border-cyan-400/50 text-white shadow-cyan-950/50'
+                    ? 'bg-gradient-to-tr from-neutral-800 to-neutral-700 border border-neutral-600 text-neutral-200'
+                    : 'bg-gradient-to-tr from-red-800 via-red-600 to-neutral-800 border border-red-500/50 text-white shadow-red-950/60'
                 }`}
               >
                 {isUser ? <User className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
@@ -153,11 +153,11 @@ export const ChatView: React.FC<ChatViewProps> = ({
               <div className="flex flex-col gap-1.5 flex-1 min-w-0">
                 {/* Sender Tag & Timestamp */}
                 <div className={`flex items-center gap-2 px-1 ${isUser ? 'justify-end' : 'justify-start'}`}>
-                  <span className="text-[11px] font-bold text-slate-300">
-                    {isUser ? 'You' : 'ARHIEA Core'}
+                  <span className="text-[11px] font-bold text-neutral-300">
+                    {isUser ? 'You' : 'ARHIA Core'}
                   </span>
-                  <span className="text-[10px] font-mono text-slate-500">
-                    {msg.timestamp} {msg.isVoice ? ' Voice' : ''}
+                  <span className="text-[10px] font-mono text-neutral-500">
+                    {msg.timestamp} {msg.isVoice ? '• Voice' : ''}
                   </span>
                 </div>
 
@@ -165,8 +165,8 @@ export const ChatView: React.FC<ChatViewProps> = ({
                 <div
                   className={`p-4 rounded-3xl text-sm leading-relaxed relative ${
                     isUser
-                      ? 'cyber-card-user text-slate-100 rounded-tr-none'
-                      : 'cyber-card text-slate-200 rounded-tl-none'
+                      ? 'cyber-card-user text-neutral-100 rounded-tr-none'
+                      : 'cyber-card text-neutral-200 rounded-tl-none'
                   }`}
                 >
                   {isUser ? (
@@ -179,9 +179,9 @@ export const ChatView: React.FC<ChatViewProps> = ({
 
                   {/* Tool Execution Telemetry Pill */}
                   {msg.tool && (
-                    <div className="mt-3 pt-2.5 border-t border-slate-700/50 flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-700 font-mono text-cyan-300 text-[11px]">
-                        <Wrench className="w-3 h-3 text-cyan-400" />
+                    <div className="mt-3 pt-2.5 border-t border-neutral-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-neutral-900 border border-neutral-700 font-mono text-neutral-300 text-[11px]">
+                        <Wrench className="w-3 h-3 text-red-400" />
                         <span>tool: {msg.tool}</span>
                       </div>
 
@@ -194,27 +194,27 @@ export const ChatView: React.FC<ChatViewProps> = ({
 
                   {/* Holographic Flight Booking Card */}
                   {msg.booking_data && (
-                    <div className="mt-3 p-3.5 rounded-2xl bg-slate-950/80 border border-cyan-500/40 shadow-lg shadow-cyan-950/40 space-y-3 animate-fade-in">
-                      <div className="flex items-center justify-between border-b border-slate-800 pb-2.5">
+                    <div className="mt-3 p-3.5 rounded-2xl bg-neutral-950 border border-neutral-800 shadow-lg space-y-3 animate-fade-in">
+                      <div className="flex items-center justify-between border-b border-neutral-800 pb-2.5">
                         <div className="flex items-center gap-2.5">
-                          <div className="w-8 h-8 rounded-xl bg-cyan-950/80 border border-cyan-400/50 flex items-center justify-center text-cyan-300 shadow-sm">
+                          <div className="w-8 h-8 rounded-xl bg-neutral-900 border border-neutral-700 flex items-center justify-center text-red-400 shadow-sm">
                             <Plane className="w-4 h-4" />
                           </div>
                           <div>
-                            <span className="text-[10px] font-mono uppercase tracking-wider text-cyan-400 font-bold block">
+                            <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 font-bold block">
                               Flight Booking &bull; {msg.booking_data.site || 'Portal Redirection'}
                             </span>
-                            <div className="flex items-center gap-1.5 text-xs font-bold text-slate-100">
+                            <div className="flex items-center gap-1.5 text-xs font-bold text-neutral-100">
                               <span>{msg.booking_data.origin}</span>
                               {msg.booking_data.origin_code && (
-                                <span className="font-mono text-[10px] text-cyan-300 px-1.5 py-0.5 rounded bg-cyan-950/80 border border-cyan-500/30">
+                                <span className="font-mono text-[10px] text-neutral-300 px-1.5 py-0.5 rounded bg-neutral-900 border border-neutral-700">
                                   {msg.booking_data.origin_code}
                                 </span>
                               )}
-                              <ArrowRight className="w-3 h-3 text-cyan-400" />
+                              <ArrowRight className="w-3 h-3 text-red-400" />
                               <span>{msg.booking_data.destination}</span>
                               {msg.booking_data.dest_code && (
-                                <span className="font-mono text-[10px] text-purple-300 px-1.5 py-0.5 rounded bg-purple-950/80 border border-purple-500/30">
+                                <span className="font-mono text-[10px] text-neutral-300 px-1.5 py-0.5 rounded bg-neutral-900 border border-neutral-700">
                                   {msg.booking_data.dest_code}
                                 </span>
                               )}
@@ -223,8 +223,8 @@ export const ChatView: React.FC<ChatViewProps> = ({
                         </div>
 
                         {msg.booking_data.date && (
-                          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-900 border border-slate-700 text-[11px] font-mono text-slate-300">
-                            <Calendar className="w-3.5 h-3.5 text-cyan-400" />
+                          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-neutral-900 border border-neutral-700 text-[11px] font-mono text-neutral-300">
+                            <Calendar className="w-3.5 h-3.5 text-red-400" />
                             <span>{msg.booking_data.date}</span>
                           </div>
                         )}
@@ -236,7 +236,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                           href={msg.url || msg.booking_data.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 via-teal-600 to-indigo-600 hover:from-cyan-500 hover:via-teal-500 hover:to-indigo-500 text-white font-bold text-xs tracking-wide transition-all shadow-md hover:shadow-cyan-500/25 active:scale-95 text-center"
+                          className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-red-700 to-red-600 hover:from-red-600 hover:to-red-500 text-white font-bold text-xs tracking-wide transition-all shadow-md hover:shadow-red-500/25 active:scale-95 text-center"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
                           <span>Open {msg.booking_data.site || 'Portal'} with Pre-filled Flight ↗</span>
@@ -246,7 +246,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                       {/* Portal Selection Chips if awaiting site */}
                       {msg.booking_data.awaiting_site && onQuickReply && (
                         <div className="space-y-1.5 pt-1">
-                          <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider block">
+                          <span className="text-[10px] font-mono text-neutral-400 uppercase tracking-wider block">
                             Tap Preferred Booking Portal:
                           </span>
                           <div className="flex flex-wrap gap-1.5">
@@ -254,7 +254,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                               <button
                                 key={site}
                                 onClick={() => onQuickReply(site)}
-                                className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-cyan-400 text-[11px] font-semibold text-slate-200 hover:text-cyan-300 transition active:scale-95"
+                                className="px-2.5 py-1 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 hover:border-red-500 text-[11px] font-semibold text-neutral-200 hover:text-red-300 transition active:scale-95"
                               >
                                 {site}
                               </button>
@@ -266,7 +266,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                       {/* Destination Suggestion Chips if awaiting destination */}
                       {msg.booking_data.awaiting_destination && onQuickReply && (
                         <div className="space-y-1.5 pt-1">
-                          <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider block">
+                          <span className="text-[10px] font-mono text-neutral-400 uppercase tracking-wider block">
                             Quick Destination Responses:
                           </span>
                           <div className="flex flex-wrap gap-1.5">
@@ -274,7 +274,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                               <button
                                 key={prompt}
                                 onClick={() => onQuickReply(prompt)}
-                                className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-cyan-400 text-[11px] font-medium text-slate-300 hover:text-cyan-300 transition active:scale-95"
+                                className="px-2.5 py-1 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 hover:border-red-500 text-[11px] font-medium text-neutral-300 hover:text-red-300 transition active:scale-95"
                               >
                                 {prompt}
                               </button>
@@ -287,10 +287,10 @@ export const ChatView: React.FC<ChatViewProps> = ({
 
                   {/* Holographic Direct YouTube Media Player Card */}
                   {msg.media_data && (
-                    <div className="mt-3.5 p-3.5 rounded-2xl bg-gradient-to-br from-slate-950/90 via-slate-900/90 to-red-950/30 border border-red-500/40 shadow-xl shadow-red-950/30 space-y-3 animate-fade-in">
-                      <div className="flex items-center justify-between border-b border-slate-800 pb-2.5">
+                    <div className="mt-3.5 p-3.5 rounded-2xl bg-gradient-to-br from-black via-neutral-950 to-red-950/30 border border-red-500/40 shadow-xl shadow-red-950/30 space-y-3 animate-fade-in">
+                      <div className="flex items-center justify-between border-b border-neutral-800 pb-2.5">
                         <div className="flex items-center gap-2.5">
-                          <div className="w-8 h-8 rounded-xl bg-red-600 flex items-center justify-center text-white shadow-md shadow-red-600/30 animate-pulse">
+                          <div className="w-8 h-8 rounded-xl bg-red-600 flex items-center justify-center text-white shadow-md shadow-red-600/40 animate-pulse">
                             <Play className="w-4 h-4 fill-white ml-0.5" />
                           </div>
                           <div>
@@ -298,24 +298,24 @@ export const ChatView: React.FC<ChatViewProps> = ({
                               <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping inline-block" />
                               Direct YouTube Playback &bull; Active
                             </span>
-                            <h4 className="text-xs font-bold text-slate-100 line-clamp-1">
+                            <h4 className="text-xs font-bold text-neutral-100 line-clamp-1">
                               {msg.media_data.title}
                             </h4>
                           </div>
                         </div>
 
                         {/* Equalizer animation */}
-                        <div className="flex items-end gap-0.5 h-4 px-2 py-1 bg-slate-900/80 border border-slate-700/60 rounded-lg">
-                          <div className="w-1 bg-red-400 rounded-full animate-pulse" style={{ height: '100%' }} />
-                          <div className="w-1 bg-cyan-400 rounded-full animate-pulse" style={{ height: '60%', animationDelay: '150ms' }} />
-                          <div className="w-1 bg-purple-400 rounded-full animate-pulse" style={{ height: '80%', animationDelay: '300ms' }} />
-                          <div className="w-1 bg-red-400 rounded-full animate-pulse" style={{ height: '40%', animationDelay: '450ms' }} />
+                        <div className="flex items-end gap-0.5 h-4 px-2 py-1 bg-neutral-900 border border-neutral-700/60 rounded-lg">
+                          <div className="w-1 bg-red-500 rounded-full animate-pulse" style={{ height: '100%' }} />
+                          <div className="w-1 bg-neutral-400 rounded-full animate-pulse" style={{ height: '60%', animationDelay: '150ms' }} />
+                          <div className="w-1 bg-red-400 rounded-full animate-pulse" style={{ height: '80%', animationDelay: '300ms' }} />
+                          <div className="w-1 bg-neutral-300 rounded-full animate-pulse" style={{ height: '40%', animationDelay: '450ms' }} />
                         </div>
                       </div>
 
                       {/* Video Thumbnail Preview & Direct Link */}
                       {msg.media_data.thumbnail && (
-                        <div className="relative rounded-xl overflow-hidden group/thumb border border-slate-800 aspect-video max-h-48 bg-black">
+                        <div className="relative rounded-xl overflow-hidden group/thumb border border-neutral-800 aspect-video max-h-48 bg-black">
                           <img
                             src={msg.media_data.thumbnail}
                             alt={msg.media_data.title}
@@ -339,7 +339,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                         href={msg.media_data.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-red-600 via-rose-600 to-red-700 hover:from-red-500 hover:to-rose-500 text-white font-bold text-xs tracking-wide transition-all shadow-md hover:shadow-red-500/25 active:scale-95 text-center"
+                        className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-red-700 via-red-600 to-red-800 hover:from-red-600 hover:to-red-700 text-white font-bold text-xs tracking-wide transition-all shadow-md hover:shadow-red-500/25 active:scale-95 text-center"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                         <span>Watch Directly on YouTube ↗</span>
@@ -351,7 +351,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                   <div className={`mt-2 flex items-center gap-1 pt-1 opacity-80 group-hover:opacity-100 transition-opacity ${isUser ? 'justify-end' : 'justify-start'}`}>
                     <button
                       onClick={() => handleCopy(msg.id, msg.content)}
-                      className="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-cyan-300 text-[11px] transition"
+                      className="p-1.5 rounded-lg hover:bg-neutral-800 text-neutral-400 hover:text-neutral-200 text-[11px] transition"
                       title="Copy to clipboard"
                     >
                       {copiedId === msg.id ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
@@ -360,8 +360,8 @@ export const ChatView: React.FC<ChatViewProps> = ({
                     {!isUser && (
                       <button
                         onClick={() => handlePlayAudio(msg.id, msg.content)}
-                        className={`p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-cyan-300 text-[11px] transition ${
-                          speakingMsgId === msg.id ? 'text-cyan-400 animate-pulse' : ''
+                        className={`p-1.5 rounded-lg hover:bg-neutral-800 text-neutral-400 hover:text-red-400 text-[11px] transition ${
+                          speakingMsgId === msg.id ? 'text-red-400 animate-pulse' : ''
                         }`}
                         title="Replay speech audio"
                       >
@@ -376,16 +376,16 @@ export const ChatView: React.FC<ChatViewProps> = ({
                   <div className="flex items-center gap-1.5 pt-1 overflow-x-auto no-scrollbar">
                     <button
                       onClick={() => onQuickReply('Tell me more about this')}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900/60 hover:bg-slate-800 border border-slate-700/60 hover:border-cyan-500/40 text-[10px] font-medium text-slate-400 hover:text-cyan-300 transition shrink-0"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-neutral-900/80 hover:bg-neutral-800 border border-neutral-800 hover:border-neutral-600 text-[10px] font-medium text-neutral-400 hover:text-neutral-200 transition shrink-0"
                     >
-                      <ArrowRight className="w-2.5 h-2.5" />
+                      <ArrowRight className="w-2.5 h-2.5 text-red-400" />
                       <span>Elaborate</span>
                     </button>
                     <button
                       onClick={() => onQuickReply('What can you see in front of the camera?')}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900/60 hover:bg-slate-800 border border-slate-700/60 hover:border-cyan-500/40 text-[10px] font-medium text-slate-400 hover:text-cyan-300 transition shrink-0"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-neutral-900/80 hover:bg-neutral-800 border border-neutral-800 hover:border-red-500/50 text-[10px] font-medium text-neutral-400 hover:text-red-300 transition shrink-0"
                     >
-                      <Zap className="w-2.5 h-2.5 text-cyan-400" />
+                      <Zap className="w-2.5 h-2.5 text-red-400" />
                       <span>Check Camera</span>
                     </button>
                   </div>
@@ -397,14 +397,14 @@ export const ChatView: React.FC<ChatViewProps> = ({
 
         {/* State Indicators */}
         {state === 'THINKING' && (
-          <div className="flex items-center gap-2 text-xs font-mono text-amber-300 bg-amber-950/40 border border-amber-500/40 px-3.5 py-2 rounded-xl w-fit animate-pulse">
-            <span className="animate-spin text-sm">?</span>
+          <div className="flex items-center gap-2 text-xs font-mono text-neutral-300 bg-neutral-900 border border-neutral-700 px-3.5 py-2 rounded-xl w-fit animate-pulse">
+            <span className="animate-spin text-sm">⚙</span>
             <span>Synthesizing neural model & planning action...</span>
           </div>
         )}
         {state === 'EXECUTING' && (
-          <div className="flex items-center gap-2 text-xs font-mono text-cyan-300 bg-cyan-950/40 border border-cyan-500/40 px-3.5 py-2 rounded-xl w-fit animate-pulse">
-            <Zap className="w-3.5 h-3.5 text-cyan-400" />
+          <div className="flex items-center gap-2 text-xs font-mono text-red-300 bg-red-950/60 border border-red-500/40 px-3.5 py-2 rounded-xl w-fit animate-pulse">
+            <Zap className="w-3.5 h-3.5 text-red-400" />
             <span>Executing system automation tool...</span>
           </div>
         )}
@@ -413,4 +413,4 @@ export const ChatView: React.FC<ChatViewProps> = ({
       </div>
     </div>
   );
-};
+};

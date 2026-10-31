@@ -22,12 +22,12 @@ export const AuraCore: React.FC<AuraCoreProps> = ({
     if (isPushToTalkActive || state === 'LISTENING') {
       return {
         label: 'Listening...',
-        glow: 'shadow-[0_0_90px_rgba(16,185,129,0.45)]',
-        border: 'border-emerald-400/80',
-        ringGradient: 'from-emerald-400 via-teal-300 to-cyan-500',
-        badgeBg: 'bg-emerald-950/80 border-emerald-500/60 text-emerald-300',
+        glow: 'shadow-[0_0_90px_rgba(220,38,38,0.65)]',
+        border: 'border-red-500',
+        ringGradient: 'from-red-600 via-red-500 to-neutral-400',
+        badgeBg: 'bg-red-950/80 border-red-500/60 text-red-300',
         icon: Mic,
-        iconColor: 'text-emerald-300',
+        iconColor: 'text-red-400',
         pulseClass: 'animate-pulse'
       };
     }
@@ -35,12 +35,12 @@ export const AuraCore: React.FC<AuraCoreProps> = ({
     if (state === 'THINKING' || state === 'EXECUTING') {
       return {
         label: 'Synthesizing...',
-        glow: 'shadow-[0_0_90px_rgba(245,158,11,0.45)]',
-        border: 'border-amber-400/80',
-        ringGradient: 'from-amber-400 via-orange-400 to-purple-500',
-        badgeBg: 'bg-amber-950/80 border-amber-500/60 text-amber-300',
+        glow: 'shadow-[0_0_80px_rgba(212,212,212,0.35)]',
+        border: 'border-neutral-400',
+        ringGradient: 'from-neutral-400 via-red-700 to-neutral-200',
+        badgeBg: 'bg-neutral-900/80 border-neutral-600/60 text-neutral-200',
         icon: Cpu,
-        iconColor: 'text-amber-300',
+        iconColor: 'text-neutral-300',
         pulseClass: 'animate-spin'
       };
     }
@@ -48,24 +48,24 @@ export const AuraCore: React.FC<AuraCoreProps> = ({
     if (state === 'SPEAKING') {
       return {
         label: 'Transmitting...',
-        glow: 'shadow-[0_0_100px_rgba(6,182,212,0.6)]',
-        border: 'border-cyan-400',
-        ringGradient: 'from-cyan-400 via-indigo-400 to-fuchsia-400',
-        badgeBg: 'bg-cyan-950/80 border-cyan-500/60 text-cyan-300',
+        glow: 'shadow-[0_0_110px_rgba(220,38,38,0.75)]',
+        border: 'border-red-400',
+        ringGradient: 'from-red-600 via-neutral-300 to-red-500',
+        badgeBg: 'bg-red-950/80 border-red-500/60 text-red-300',
         icon: Volume2,
-        iconColor: 'text-cyan-300',
+        iconColor: 'text-red-300',
         pulseClass: 'animate-pulse'
       };
     }
 
     return {
-      label: 'Mindful & Attuned',
-      glow: 'shadow-[0_0_70px_rgba(99,102,241,0.3)]',
-      border: 'border-indigo-400/50',
-      ringGradient: 'from-cyan-500 via-indigo-500 to-purple-500',
-      badgeBg: 'bg-slate-900/80 border-slate-700/70 text-slate-300',
+      label: 'ARHIA Core Active',
+      glow: 'shadow-[0_0_70px_rgba(220,38,38,0.25)]',
+      border: 'border-neutral-700',
+      ringGradient: 'from-red-800 via-neutral-600 to-neutral-800',
+      badgeBg: 'bg-neutral-900/80 border-neutral-700/70 text-neutral-400',
       icon: Sparkles,
-      iconColor: 'text-cyan-300',
+      iconColor: 'text-red-400',
       pulseClass: ''
     };
   };
@@ -83,16 +83,16 @@ export const AuraCore: React.FC<AuraCoreProps> = ({
     <div className={`relative flex flex-col items-center justify-center ${containerPadding} px-4 select-none overflow-hidden transition-all duration-500`}>
       {/* Background celestial radial ambient nebula */}
       <div
-        className={`absolute rounded-full blur-[100px] transition-all duration-700 pointer-events-none opacity-40 ${
+        className={`absolute rounded-full blur-[110px] transition-all duration-700 pointer-events-none opacity-40 ${
           isCompact ? 'w-48 h-48' : 'w-80 h-80'
         } ${
           state === 'SPEAKING'
-            ? 'bg-cyan-500/40 scale-125'
+            ? 'bg-red-600/50 scale-125'
             : state === 'LISTENING'
-            ? 'bg-emerald-500/40 scale-125'
+            ? 'bg-red-600/40 scale-125'
             : state === 'THINKING'
-            ? 'bg-amber-500/40 scale-110'
-            : 'bg-indigo-600/30 scale-100'
+            ? 'bg-neutral-400/30 scale-110'
+            : 'bg-red-900/25 scale-100'
         }`}
       />
 
@@ -106,10 +106,10 @@ export const AuraCore: React.FC<AuraCoreProps> = ({
         {(state === 'SPEAKING' || state === 'LISTENING' || isPushToTalkActive) && (
           <>
             <span
-              className="absolute -inset-4 rounded-full border border-cyan-400/40 animate-ping opacity-60 pointer-events-none"
+              className="absolute -inset-4 rounded-full border border-red-500/40 animate-ping opacity-60 pointer-events-none"
             />
             <span
-              className="absolute -inset-8 rounded-full border border-indigo-400/25 animate-pulse opacity-40 pointer-events-none"
+              className="absolute -inset-8 rounded-full border border-neutral-400/25 animate-pulse opacity-40 pointer-events-none"
             />
           </>
         )}
@@ -119,21 +119,21 @@ export const AuraCore: React.FC<AuraCoreProps> = ({
           className={`${orbSizeClass} rounded-full p-1 bg-gradient-to-tr ${meta.ringGradient} ${meta.glow} transition-all duration-500 flex items-center justify-center animate-spin-slow`}
         >
           {/* Middle Translucent Layer with Counter Rotation */}
-          <div className="w-full h-full rounded-full bg-slate-950/80 backdrop-blur-md p-2 flex items-center justify-center border border-white/10">
+          <div className="w-full h-full rounded-full bg-black/85 backdrop-blur-md p-2 flex items-center justify-center border border-white/10">
             {/* Innermost Radiant Core */}
             <div
-              className={`w-full h-full rounded-full bg-gradient-to-br from-slate-900 via-slate-950 to-black flex flex-col items-center justify-center border ${meta.border} transition-all duration-500 shadow-inner`}
+              className={`w-full h-full rounded-full bg-gradient-to-br from-neutral-900 via-black to-neutral-950 flex flex-col items-center justify-center border ${meta.border} transition-all duration-500 shadow-inner`}
             >
-              <Icon className={`${isCompact ? 'w-6 h-6' : 'w-9 h-9'} ${meta.iconColor} ${meta.pulseClass} transition-transform duration-300 drop-shadow-[0_0_10px_rgba(6,182,212,0.6)]`} />
+              <Icon className={`${isCompact ? 'w-6 h-6' : 'w-9 h-9'} ${meta.iconColor} ${meta.pulseClass} transition-transform duration-300 drop-shadow-[0_0_10px_rgba(220,38,38,0.7)]`} />
 
               {/* Dynamic Sound Wave frequency bars inside core when speaking */}
               {state === 'SPEAKING' && (
                 <div className="flex items-center gap-1 mt-1.5 h-3">
-                  <span className="w-1 bg-cyan-400 rounded-full animate-bounce [animation-delay:0ms] h-2.5" />
-                  <span className="w-1 bg-teal-300 rounded-full animate-bounce [animation-delay:120ms] h-4" />
-                  <span className="w-1 bg-indigo-400 rounded-full animate-bounce [animation-delay:240ms] h-3" />
-                  <span className="w-1 bg-fuchsia-400 rounded-full animate-bounce [animation-delay:360ms] h-4.5" />
-                  <span className="w-1 bg-cyan-300 rounded-full animate-bounce [animation-delay:480ms] h-2" />
+                  <span className="w-1 bg-red-500 rounded-full animate-bounce [animation-delay:0ms] h-2.5" />
+                  <span className="w-1 bg-neutral-300 rounded-full animate-bounce [animation-delay:120ms] h-4" />
+                  <span className="w-1 bg-red-400 rounded-full animate-bounce [animation-delay:240ms] h-3" />
+                  <span className="w-1 bg-neutral-400 rounded-full animate-bounce [animation-delay:360ms] h-4.5" />
+                  <span className="w-1 bg-red-500 rounded-full animate-bounce [animation-delay:480ms] h-2" />
                 </div>
               )}
             </div>
@@ -154,7 +154,7 @@ export const AuraCore: React.FC<AuraCoreProps> = ({
       {/* Floating Spoken Subtitle Transmission */}
       {latestAssistantUtterance && !isCompact && (
         <div className="mt-3 max-w-xl text-center px-4 animate-fade-in">
-          <p className="text-xs sm:text-sm text-slate-200 font-medium italic leading-relaxed bg-slate-950/70 border border-cyan-500/30 backdrop-blur-xl px-4 py-2.5 rounded-2xl shadow-lg shadow-cyan-950/30">
+          <p className="text-xs sm:text-sm text-neutral-200 font-medium italic leading-relaxed bg-neutral-950/80 border border-neutral-700/60 backdrop-blur-xl px-4 py-2.5 rounded-2xl shadow-lg shadow-black/60">
             "{latestAssistantUtterance}"
           </p>
         </div>

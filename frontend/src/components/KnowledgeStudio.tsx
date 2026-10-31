@@ -32,7 +32,7 @@ export const KnowledgeStudio: React.FC<KnowledgeStudioProps> = ({ isOpen, onClos
   const [stats, setStats] = useState<BrainStats | null>(null);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
-  const [activeTab, setActiveTab] = useState<'concepts' | 'teach' | 'train' | 'stats'>('concepts');
+  const [activeTab, setActiveTab] = useState<'concepts' | 'teach' | 'train'>('concepts');
 
   // Teach Form
   const [teachTopic, setTeachTopic] = useState<string>('');
@@ -174,27 +174,27 @@ export const KnowledgeStudio: React.FC<KnowledgeStudioProps> = ({ isOpen, onClos
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-black/80 backdrop-blur-md transition-all duration-300">
-      <div className="w-full max-w-2xl bg-slate-950 border-l border-emerald-500/40 text-slate-100 flex flex-col h-full shadow-2xl shadow-emerald-950/50">
+      <div className="w-full max-w-2xl bg-neutral-950 border-l border-neutral-800 text-neutral-100 flex flex-col h-full shadow-2xl shadow-black">
         
         {/* Header */}
-        <div className="p-4 sm:p-5 border-b border-emerald-500/30 bg-gradient-to-r from-emerald-950/80 via-slate-900 to-slate-950 flex items-center justify-between">
+        <div className="p-4 sm:p-5 border-b border-neutral-800 bg-gradient-to-r from-neutral-900 via-neutral-950 to-red-950/30 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-emerald-600/30 border border-emerald-500/60 text-emerald-400">
-              <Brain className="w-6 h-6 text-emerald-400" />
+            <div className="p-2.5 rounded-xl bg-red-950/80 border border-red-500/50 text-red-400">
+              <Brain className="w-6 h-6 text-red-400" />
             </div>
             <div>
               <h2 className="text-lg font-bold text-white tracking-wide flex items-center gap-2">
-                ARHIEA NEURAL BRAIN STUDIO
-                <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                ARHIA NEURAL BRAIN STUDIO
+                <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded-full bg-red-950/80 text-red-300 border border-red-500/40">
                   Continuous Learning
                 </span>
               </h2>
-              <p className="text-xs text-emerald-200/80">Persistent Neural Memory & Offline Intelligence Engine</p>
+              <p className="text-xs text-neutral-400">Persistent Neural Memory & Offline Intelligence Engine</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition"
+            className="p-2 rounded-xl text-neutral-400 hover:text-white hover:bg-neutral-800 transition"
           >
             <X className="w-5 h-5" />
           </button>
@@ -202,34 +202,34 @@ export const KnowledgeStudio: React.FC<KnowledgeStudioProps> = ({ isOpen, onClos
 
         {/* Top Telemetry Stats Strip */}
         {stats && (
-          <div className="px-5 py-3 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between text-xs font-mono">
+          <div className="px-5 py-3 bg-neutral-900/90 border-b border-neutral-800 flex items-center justify-between text-xs font-mono">
             <div className="flex items-center gap-4">
-              <span className="text-slate-400">
-                Concepts: <strong className="text-emerald-400 text-sm">{stats.total_concepts}</strong>
+              <span className="text-neutral-400">
+                Concepts: <strong className="text-red-400 text-sm">{stats.total_concepts}</strong>
               </span>
-              <span className="text-slate-400">
-                Domains: <strong className="text-cyan-400">{Object.keys(stats.categories || {}).length}</strong>
+              <span className="text-neutral-400">
+                Domains: <strong className="text-neutral-200">{Object.keys(stats.categories || {}).length}</strong>
               </span>
             </div>
             <button
               onClick={handleReseed}
               disabled={isLoading}
-              className="text-[11px] text-emerald-300 hover:text-white flex items-center gap-1.5 transition"
+              className="text-[11px] text-neutral-300 hover:text-white flex items-center gap-1.5 transition"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`w-3.5 h-3.5 text-red-400 ${isLoading ? 'animate-spin' : ''}`} />
               Re-seed Curriculum
             </button>
           </div>
         )}
 
         {/* Tab Navigation */}
-        <div className="flex border-b border-slate-800 bg-slate-900/60 px-4 pt-2 gap-2 text-xs font-semibold">
+        <div className="flex border-b border-neutral-800 bg-neutral-900/60 px-4 pt-2 gap-2 text-xs font-semibold">
           <button
             onClick={() => setActiveTab('concepts')}
             className={`pb-2.5 px-3 border-b-2 transition ${
               activeTab === 'concepts'
-                ? 'border-emerald-500 text-emerald-400 font-bold'
-                : 'border-transparent text-slate-400 hover:text-slate-200'
+                ? 'border-red-500 text-red-400 font-bold'
+                : 'border-transparent text-neutral-400 hover:text-neutral-200'
             }`}
           >
             Learned Concepts ({filteredConcepts.length})
@@ -238,8 +238,8 @@ export const KnowledgeStudio: React.FC<KnowledgeStudioProps> = ({ isOpen, onClos
             onClick={() => setActiveTab('teach')}
             className={`pb-2.5 px-3 border-b-2 transition flex items-center gap-1.5 ${
               activeTab === 'teach'
-                ? 'border-emerald-500 text-emerald-400 font-bold'
-                : 'border-transparent text-slate-400 hover:text-slate-200'
+                ? 'border-red-500 text-red-400 font-bold'
+                : 'border-transparent text-neutral-400 hover:text-neutral-200'
             }`}
           >
             <Plus className="w-3.5 h-3.5" />
@@ -249,8 +249,8 @@ export const KnowledgeStudio: React.FC<KnowledgeStudioProps> = ({ isOpen, onClos
             onClick={() => setActiveTab('train')}
             className={`pb-2.5 px-3 border-b-2 transition flex items-center gap-1.5 ${
               activeTab === 'train'
-                ? 'border-emerald-500 text-emerald-400 font-bold'
-                : 'border-transparent text-slate-400 hover:text-slate-200'
+                ? 'border-red-500 text-red-400 font-bold'
+                : 'border-transparent text-neutral-400 hover:text-neutral-200'
             }`}
           >
             <BookOpen className="w-3.5 h-3.5" />
@@ -266,25 +266,25 @@ export const KnowledgeStudio: React.FC<KnowledgeStudioProps> = ({ isOpen, onClos
             <div className="space-y-4">
               {/* Search Bar */}
               <div className="relative">
-                <Search className="w-4 h-4 absolute left-3 top-3 text-slate-500" />
+                <Search className="w-4 h-4 absolute left-3 top-3 text-neutral-500" />
                 <input
                   type="text"
                   placeholder="Search internal knowledge base..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-800 rounded-xl pl-9 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500/50"
+                  className="w-full bg-neutral-900 border border-neutral-800 rounded-xl pl-9 pr-4 py-2.5 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-red-500/60"
                 />
               </div>
 
               {/* Categories Pills */}
               {stats && (
-                <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
+                <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs no-scrollbar">
                   <button
                     onClick={() => setSelectedCategory('all')}
                     className={`px-3 py-1 rounded-full shrink-0 transition ${
                       selectedCategory === 'all'
-                        ? 'bg-emerald-600 text-white font-bold'
-                        : 'bg-slate-900 text-slate-400 border border-slate-800'
+                        ? 'bg-red-600 text-white font-bold'
+                        : 'bg-neutral-900 text-neutral-400 border border-neutral-800 hover:border-neutral-700'
                     }`}
                   >
                     All ({stats.total_concepts})
@@ -295,8 +295,8 @@ export const KnowledgeStudio: React.FC<KnowledgeStudioProps> = ({ isOpen, onClos
                       onClick={() => setSelectedCategory(cat)}
                       className={`px-3 py-1 rounded-full shrink-0 transition ${
                         selectedCategory === cat
-                          ? 'bg-emerald-600 text-white font-bold'
-                          : 'bg-slate-900 text-slate-400 border border-slate-800'
+                          ? 'bg-red-600 text-white font-bold'
+                          : 'bg-neutral-900 text-neutral-400 border border-neutral-800 hover:border-neutral-700'
                       }`}
                     >
                       {cat} ({count})
@@ -308,32 +308,32 @@ export const KnowledgeStudio: React.FC<KnowledgeStudioProps> = ({ isOpen, onClos
               {/* Concepts Cards */}
               <div className="space-y-3">
                 {filteredConcepts.length === 0 ? (
-                  <p className="text-center text-xs text-slate-500 py-10">No concepts found matching your query.</p>
+                  <p className="text-center text-xs text-neutral-500 py-10">No concepts found matching your query.</p>
                 ) : (
                   filteredConcepts.map((c) => (
                     <div
                       key={c.id}
-                      className="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-emerald-500/40 transition space-y-2"
+                      className="p-4 rounded-2xl bg-neutral-900/90 border border-neutral-800 hover:border-red-500/40 transition space-y-2"
                     >
                       <div className="flex items-center justify-between">
-                        <h4 className="font-bold text-white text-sm text-emerald-300">{c.topic}</h4>
+                        <h4 className="font-bold text-neutral-100 text-sm text-red-400">{c.topic}</h4>
                         <div className="flex items-center gap-2">
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-950 border border-slate-700 text-slate-300">
+                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-neutral-950 border border-neutral-700 text-neutral-300">
                             {c.category}
                           </span>
                           <button
                             onClick={() => handleDeleteConcept(c.id)}
-                            className="p-1 rounded-lg text-slate-500 hover:text-rose-400 transition"
+                            className="p-1 rounded-lg text-neutral-500 hover:text-red-400 transition"
                             title="Delete Concept"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
                         </div>
                       </div>
-                      <p className="text-xs text-slate-300 leading-relaxed">{c.summary}</p>
-                      <details className="text-[11px] text-slate-400 cursor-pointer pt-1">
-                        <summary className="hover:text-emerald-300 select-none">View Full Neural Memory</summary>
-                        <div className="mt-2 p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-slate-300 font-mono text-xs whitespace-pre-line leading-relaxed">
+                      <p className="text-xs text-neutral-300 leading-relaxed">{c.summary}</p>
+                      <details className="text-[11px] text-neutral-400 cursor-pointer pt-1">
+                        <summary className="hover:text-red-400 select-none">View Full Neural Memory</summary>
+                        <div className="mt-2 p-3 rounded-xl bg-neutral-950 border border-neutral-800 text-neutral-300 font-mono text-xs whitespace-pre-line leading-relaxed">
                           {c.content}
                         </div>
                       </details>
@@ -348,30 +348,30 @@ export const KnowledgeStudio: React.FC<KnowledgeStudioProps> = ({ isOpen, onClos
           {activeTab === 'teach' && (
             <form onSubmit={handleTeachSubmit} className="space-y-4">
               {teachSuccess && (
-                <div className="p-3 rounded-xl bg-emerald-950/80 border border-emerald-500/50 text-xs text-emerald-300 flex items-center gap-2">
+                <div className="p-3 rounded-xl bg-red-950/80 border border-red-500/50 text-xs text-red-300 flex items-center gap-2">
                   <CheckCircle className="w-4 h-4 shrink-0" />
                   <span>{teachSuccess}</span>
                 </div>
               )}
 
               <div>
-                <label className="text-xs font-mono uppercase text-slate-400 block mb-1.5">Topic / Title</label>
+                <label className="text-xs font-mono uppercase text-neutral-400 block mb-1.5">Topic / Title</label>
                 <input
                   type="text"
-                  placeholder="e.g. My Favorite Restaurant, Quantum Entanglement, Doctor Info"
+                  placeholder="e.g. My Medical History, Quantum Entanglement, Route Preferences"
                   value={teachTopic}
                   onChange={(e) => setTeachTopic(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-red-500"
                   required
                 />
               </div>
 
               <div>
-                <label className="text-xs font-mono uppercase text-slate-400 block mb-1.5">Domain Category</label>
+                <label className="text-xs font-mono uppercase text-neutral-400 block mb-1.5">Domain Category</label>
                 <select
                   value={teachCategory}
                   onChange={(e) => setTeachCategory(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-red-500"
                 >
                   <option value="General Knowledge">General Knowledge</option>
                   <option value="Road & Emergency Intelligence">Road & Emergency Intelligence</option>
@@ -383,13 +383,13 @@ export const KnowledgeStudio: React.FC<KnowledgeStudioProps> = ({ isOpen, onClos
               </div>
 
               <div>
-                <label className="text-xs font-mono uppercase text-slate-400 block mb-1.5">Detailed Knowledge Content</label>
+                <label className="text-xs font-mono uppercase text-neutral-400 block mb-1.5">Detailed Knowledge Content</label>
                 <textarea
                   rows={6}
                   placeholder="Provide complete explanation, facts, formulas, or instructions..."
                   value={teachContent}
                   onChange={(e) => setTeachContent(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-emerald-500 leading-relaxed"
+                  className="w-full bg-neutral-900 border border-neutral-800 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-red-500 leading-relaxed"
                   required
                 />
               </div>
@@ -397,7 +397,7 @@ export const KnowledgeStudio: React.FC<KnowledgeStudioProps> = ({ isOpen, onClos
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider transition shadow-lg shadow-emerald-950/60 disabled:opacity-50"
+                className="w-full py-3 rounded-xl bg-gradient-to-r from-red-700 to-red-600 hover:from-red-600 hover:to-red-500 text-white font-bold text-xs uppercase tracking-wider transition shadow-lg shadow-red-950/60 disabled:opacity-50"
               >
                 {isLoading ? 'Learning Concept...' : 'Save & Learn Concept into Brain'}
               </button>
@@ -408,33 +408,33 @@ export const KnowledgeStudio: React.FC<KnowledgeStudioProps> = ({ isOpen, onClos
           {activeTab === 'train' && (
             <form onSubmit={handleTrainSubmit} className="space-y-4">
               {trainSuccess && (
-                <div className="p-3 rounded-xl bg-emerald-950/80 border border-emerald-500/50 text-xs text-emerald-300 flex items-center gap-2">
+                <div className="p-3 rounded-xl bg-red-950/80 border border-red-500/50 text-xs text-red-300 flex items-center gap-2">
                   <CheckCircle className="w-4 h-4 shrink-0" />
                   <span>{trainSuccess}</span>
                 </div>
               )}
 
               <div>
-                <label className="text-xs font-mono uppercase text-slate-400 block mb-1.5">Document Domain</label>
+                <label className="text-xs font-mono uppercase text-neutral-400 block mb-1.5">Document Domain</label>
                 <input
                   type="text"
-                  placeholder="e.g. Operating Systems, Chemistry Notes, Project Spec"
+                  placeholder="e.g. Operating Systems, Chemistry Notes, Emergency Manual"
                   value={trainCategory}
                   onChange={(e) => setTrainCategory(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-red-500"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-mono uppercase text-slate-400 block mb-1.5">
+                <label className="text-xs font-mono uppercase text-neutral-400 block mb-1.5">
                   Paste Documentation, Markdown, or Notes
                 </label>
                 <textarea
                   rows={10}
-                  placeholder="Paste multi-topic notes, markdown articles, or research summaries. ARHIEA will parse headers and semantic chunks to extract distinct concepts..."
+                  placeholder="Paste multi-topic notes, markdown articles, or research summaries. ARHIA will parse headers and semantic chunks to extract distinct concepts..."
                   value={trainText}
                   onChange={(e) => setTrainText(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-emerald-500 leading-relaxed font-mono"
+                  className="w-full bg-neutral-900 border border-neutral-800 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-red-500 leading-relaxed font-mono"
                   required
                 />
               </div>
@@ -442,7 +442,7 @@ export const KnowledgeStudio: React.FC<KnowledgeStudioProps> = ({ isOpen, onClos
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider transition shadow-lg shadow-emerald-950/60 disabled:opacity-50"
+                className="w-full py-3 rounded-xl bg-gradient-to-r from-red-700 to-red-600 hover:from-red-600 hover:to-red-500 text-white font-bold text-xs uppercase tracking-wider transition shadow-lg shadow-red-950/60 disabled:opacity-50"
               >
                 {isLoading ? 'Ingesting & Training...' : 'Train Brain from Document'}
               </button>

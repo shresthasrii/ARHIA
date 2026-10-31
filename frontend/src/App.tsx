@@ -296,25 +296,28 @@ export const App: React.FC = () => {
 
   return (
     <div
-      className={`flex flex-col h-screen w-screen bg-aura-dark text-slate-100 overflow-hidden ${
+      className={`flex flex-col h-screen w-screen bg-black text-neutral-100 overflow-hidden ${
         highContrast ? 'high-contrast' : ''
       } ${largeFont ? 'large-font' : ''} ${dyslexicFont ? 'font-dyslexic' : ''}`}
     >
-      {/* Main Header */}
-      <header className="flex items-center justify-between px-5 py-3 border-b border-slate-800 glass-panel shrink-0">
+      {/* Chrome/Silver Metallic Header with ARHIA Branding */}
+      <header 
+        className="flex items-center justify-between px-5 py-3 border-b border-neutral-800 glass-panel shrink-0"
+        style={{ background: 'linear-gradient(180deg, rgba(22,22,22,0.96) 0%, rgba(12,12,12,0.98) 100%)' }}
+      >
         <div className="flex items-center gap-3">
           <div className="relative">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-cyan-600 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-cyan-950/50 border border-cyan-400/40">
-              <Sparkles className="w-5 h-5 animate-pulse" />
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-red-700 via-red-600 to-red-800 flex items-center justify-center text-white shadow-lg shadow-red-950/70 border border-red-500/40 glow-red">
+              <ShieldAlert className="w-5 h-5" />
             </div>
             <span
-              className={`absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-slate-950 ${
+              className={`absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-black ${
                 state === 'LISTENING'
-                  ? 'bg-rose-500 animate-ping'
+                  ? 'bg-red-500 animate-ping'
                   : state === 'SPEAKING'
-                  ? 'bg-aura-cyan'
+                  ? 'bg-red-400 animate-pulse'
                   : state === 'THINKING' || state === 'EXECUTING'
-                  ? 'bg-aura-amber'
+                  ? 'bg-neutral-300 animate-pulse'
                   : 'bg-emerald-500'
               }`}
             />
@@ -322,28 +325,38 @@ export const App: React.FC = () => {
 
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-base font-extrabold tracking-wider text-slate-100 uppercase">ARHIEA</h1>
-              <span className="text-[10px] px-1.5 py-0.5 rounded font-mono font-bold bg-cyan-950/80 border border-cyan-500/40 text-aura-cyan">
-                SIH26204
+              <h1 
+                className="text-base font-extrabold tracking-wider uppercase"
+                style={{
+                  background: 'linear-gradient(135deg, #e5e5e5 0%, #ffffff 30%, #a3a3a3 70%, #d4d4d4 100%)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  backgroundClip: 'text'
+                }}
+              >
+                ARHIA
+              </h1>
+              <span className="text-[10px] px-1.5 py-0.5 rounded font-mono font-bold bg-red-950/80 border border-red-500/50 text-red-400">
+                PRO
               </span>
             </div>
-            <p className="text-[11px] text-slate-400 font-medium hidden sm:block">
-              Adaptive Road and Human Intelligence Emergency System
+            <p className="text-[11px] text-neutral-400 font-medium hidden sm:block">
+              Adaptive Road & Human Intelligence Emergency Assistant
             </p>
           </div>
         </div>
 
-        {/* Real Windows Live Clock & Telemetry Bar */}
+        {/* Telemetry Bar */}
         <div className="flex items-center gap-3">
-          <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900/60 border border-slate-800 text-[10px] font-mono">
+          <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-neutral-900/80 border border-neutral-800 text-[10px] font-mono">
             <span className="flex items-center gap-1 text-emerald-400">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               <span>LATENCY &lt;1ms</span>
             </span>
-            <span className="text-slate-600">&bull;</span>
-            <span className="text-cyan-400">YOLOv5m + LocateAnything</span>
-            <span className="text-slate-600">&bull;</span>
-            <span className="text-purple-300">SECURE VAULT</span>
+            <span className="text-neutral-700">&bull;</span>
+            <span className="text-red-400">YOLOv5m + LocateAnything</span>
+            <span className="text-neutral-700">&bull;</span>
+            <span className="text-neutral-300">SECURE VAULT</span>
           </div>
 
           <LiveClock />
@@ -354,25 +367,25 @@ export const App: React.FC = () => {
           {/* User Profile / Auth Status Chip */}
           <button
             onClick={() => setIsAuthOpen(true)}
-            className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 hover:border-cyan-500/50 text-slate-200 text-xs font-semibold transition shadow-sm"
+            className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-neutral-900/90 hover:bg-neutral-800 border border-neutral-700 hover:border-red-500/50 text-neutral-200 text-xs font-semibold transition shadow-sm"
             title="User Profile, Security & Personal Memory"
           >
             {currentUser.avatar_url ? (
               <img
                 src={currentUser.avatar_url}
                 alt={currentUser.name}
-                className="w-5 h-5 rounded-full border border-cyan-400/50 object-cover"
+                className="w-5 h-5 rounded-full border border-red-400/50 object-cover"
               />
             ) : (
-              <div className="w-5 h-5 rounded-full bg-gradient-to-tr from-cyan-500 to-indigo-600 flex items-center justify-center text-white text-[10px] font-bold shadow-sm">
+              <div className="w-5 h-5 rounded-full bg-gradient-to-tr from-red-700 to-neutral-700 flex items-center justify-center text-white text-[10px] font-bold shadow-sm">
                 {currentUser.name ? currentUser.name.charAt(0) : 'G'}
               </div>
             )}
             <div className="text-left hidden sm:block">
-              <span className="text-xs font-semibold text-slate-200 block max-w-[180px] truncate leading-tight">
+              <span className="text-xs font-semibold text-neutral-200 block max-w-[180px] truncate leading-tight">
                 {currentUser.name}
               </span>
-              <span className="text-[9px] font-mono text-cyan-400 uppercase tracking-wider block leading-none">
+              <span className="text-[9px] font-mono text-red-400 uppercase tracking-wider block leading-none">
                 {currentUser.role || 'User'}
               </span>
             </div>
@@ -381,37 +394,39 @@ export const App: React.FC = () => {
           {/* Intro Replay Button */}
           <button
             onClick={() => setIsIntroOpen(true)}
-            className="p-2 rounded-xl bg-slate-900/80 border border-slate-700 hover:border-cyan-500/40 text-slate-300 transition"
-            title="Replay ARHIEA Intro"
+            className="p-2 rounded-xl bg-neutral-900/80 border border-neutral-700 hover:border-red-500/40 text-neutral-300 transition"
+            title="Replay ARHIA Intro"
           >
-            <Sparkles className="w-4 h-4 text-cyan-400" />
+            <Sparkles className="w-4 h-4 text-red-400" />
           </button>
 
-          {/* High-Visibility Emergency SOS Button (SIH Core) */}
+          {/* High-Visibility Emergency SOS Button */}
           <button
             onClick={() => setIsEmergencyOpen(true)}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-red-950/80 border border-red-500/80 hover:bg-red-900/90 text-red-300 text-xs font-bold transition shadow-lg shadow-red-950/60 animate-pulse"
-            title="Emergency SOS & Road Safety Center (SIH26204)"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-red-950/90 border border-red-500 hover:bg-red-900 text-red-200 text-xs font-bold transition shadow-lg red-pulse"
+            title="Emergency SOS & Road Safety Center"
           >
             <ShieldAlert className="w-4 h-4 text-red-400" />
             <span className="hidden sm:inline">Emergency SOS</span>
           </button>
 
+          {/* Neural Brain Studio Button */}
           <button
             onClick={() => setIsKnowledgeStudioOpen(true)}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900/80 border border-slate-700 hover:border-emerald-500/50 text-slate-300 text-xs font-semibold transition"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-neutral-900/80 border border-neutral-700 hover:border-neutral-500 text-neutral-300 text-xs font-semibold transition"
             title="AI Neural Brain Studio & Lifelong Learning"
           >
-            <Brain className="w-4 h-4 text-emerald-400" />
+            <Brain className="w-4 h-4 text-neutral-300" />
             <span className="hidden lg:inline">AI Brain</span>
           </button>
 
+          {/* Camera Button */}
           <button
             onClick={handleToggleCamera}
             className={`flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-semibold tracking-wide transition shadow-sm ${
               cameraActive
-                ? 'bg-rose-950/80 border-rose-500/60 text-rose-300 shadow-[0_0_12px_rgba(244,63,94,0.4)]'
-                : 'bg-slate-900/80 border-slate-700 hover:border-slate-500 text-slate-300'
+                ? 'bg-red-950/90 border-red-500 text-red-300 shadow-[0_0_14px_rgba(220,38,38,0.5)]'
+                : 'bg-neutral-900/80 border-neutral-700 hover:border-neutral-500 text-neutral-300'
             }`}
             title="Toggle Camera & Vision"
           >
@@ -423,19 +438,19 @@ export const App: React.FC = () => {
             <>
               <button
                 onClick={() => setIsVisualMemoryOpen(true)}
-                className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900/80 border border-slate-700 hover:border-cyan-500/40 text-slate-300 text-xs font-semibold transition"
+                className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-neutral-900/80 border border-neutral-700 hover:border-neutral-500 text-neutral-300 text-xs font-semibold transition"
                 title="Environmental Visual Memory"
               >
-                <Layers className="w-4 h-4 text-cyan-400" />
+                <Layers className="w-4 h-4 text-neutral-400" />
                 <span className="hidden lg:inline">Visual Memory</span>
               </button>
 
               <button
                 onClick={() => setIsRoutinesOpen(true)}
-                className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900/80 border border-slate-700 hover:border-purple-500/40 text-slate-300 text-xs font-semibold transition"
+                className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-neutral-900/80 border border-neutral-700 hover:border-neutral-500 text-neutral-300 text-xs font-semibold transition"
                 title="Learned Routines"
               >
-                <Workflow className="w-4 h-4 text-purple-400" />
+                <Workflow className="w-4 h-4 text-neutral-400" />
                 <span className="hidden lg:inline">Routines</span>
               </button>
             </>
@@ -443,10 +458,10 @@ export const App: React.FC = () => {
 
           <button
             onClick={() => setIsRemindersOpen(true)}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900/80 border border-slate-700 hover:border-amber-500/40 text-slate-300 text-xs font-semibold transition"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-neutral-900/80 border border-neutral-700 hover:border-red-500/40 text-neutral-300 text-xs font-semibold transition"
             title="User Reminders"
           >
-            <Bell className="w-4 h-4 text-amber-400" />
+            <Bell className="w-4 h-4 text-neutral-400" />
             <span className="hidden sm:inline">Reminders</span>
           </button>
 
@@ -454,17 +469,17 @@ export const App: React.FC = () => {
             onClick={() => setIsAccessibilityOpen(!isAccessibilityOpen)}
             className={`p-2 rounded-xl border transition ${
               isAccessibilityOpen || highContrast || largeFont || dyslexicFont || voiceFirst || simplifiedMode
-                ? 'bg-cyan-950/80 border-cyan-400/60 text-cyan-300 shadow-sm'
-                : 'bg-slate-900/80 border-slate-700 hover:border-slate-500 text-slate-300'
+                ? 'bg-red-950/80 border-red-500/60 text-red-300 shadow-sm'
+                : 'bg-neutral-900/80 border-neutral-700 hover:border-neutral-500 text-neutral-300'
             }`}
-            title="Accessibility & Inclusion Settings (SIH26204)"
+            title="Accessibility & Inclusion Settings"
           >
             <Sliders className="w-4 h-4" />
           </button>
 
           <button
             onClick={() => setIsSettingsOpen(true)}
-            className="p-2 rounded-xl bg-slate-900/80 border border-slate-700 hover:border-slate-500 text-slate-300 transition"
+            className="p-2 rounded-xl bg-neutral-900/80 border border-neutral-700 hover:border-neutral-500 text-neutral-300 transition"
             title="Settings & Privacy"
           >
             <SettingsIcon className="w-4 h-4" />
@@ -472,9 +487,9 @@ export const App: React.FC = () => {
         </div>
       </header>
 
-      {/* Expandable Accessibility Tray (SIH Inclusion) */}
+      {/* Expandable Accessibility Tray */}
       {isAccessibilityOpen && (
-        <div className="animate-fade-in border-b border-slate-800 bg-slate-950/90 backdrop-blur-xl shrink-0">
+        <div className="animate-fade-in border-b border-neutral-800 bg-neutral-950/95 backdrop-blur-xl shrink-0">
           <AccessibilityBar
             highContrast={highContrast}
             largeFont={largeFont}
@@ -584,7 +599,7 @@ export const App: React.FC = () => {
 
         {/* Speech Preview Strip */}
         {speechPreview && (
-          <div className="mx-4 mb-2 p-2.5 rounded-xl bg-cyan-950/80 border border-cyan-500/50 text-xs text-aura-cyan font-mono animate-pulse flex items-center gap-2">
+          <div className="mx-4 mb-2 p-2.5 rounded-xl bg-red-950/80 border border-red-500/50 text-xs text-red-300 font-mono animate-pulse flex items-center gap-2">
             <Mic className="w-4 h-4" />
             <span>{speechPreview}</span>
           </div>
@@ -593,9 +608,12 @@ export const App: React.FC = () => {
         {/* Audio Waveform */}
         <AudioWaveform state={state} isPushToTalkActive={isPushToTalkActive} />
 
-        {/* Bottom Floating Glassmorphic Console */}
+        {/* Bottom Floating Console */}
         <div className="p-3 sm:p-4 shrink-0 pointer-events-none">
-          <div className="max-w-4xl mx-auto flex items-center gap-2.5 p-2 rounded-3xl bg-slate-900/85 border border-slate-700/80 shadow-2xl shadow-cyan-950/40 backdrop-blur-2xl pointer-events-auto">
+          <div 
+            className="max-w-4xl mx-auto flex items-center gap-2.5 p-2 rounded-3xl border border-neutral-800 shadow-2xl shadow-black backdrop-blur-2xl pointer-events-auto"
+            style={{ background: 'rgba(12, 12, 12, 0.94)' }}
+          >
             {/* Push-to-Talk Button */}
             <button
               onMouseDown={handleStartPushToTalk}
@@ -604,8 +622,8 @@ export const App: React.FC = () => {
               onTouchEnd={handleStopPushToTalk}
               className={`flex items-center gap-2 px-4 sm:px-5 py-3 rounded-2xl font-bold text-xs tracking-wider uppercase transition-all duration-300 shadow-lg select-none shrink-0 ${
                 isPushToTalkActive
-                  ? 'bg-rose-600 hover:bg-rose-500 text-white shadow-rose-950/80 scale-95 border-2 border-white animate-pulse'
-                  : 'bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-white border border-cyan-400/40 shadow-cyan-950/50 active:scale-95'
+                  ? 'bg-red-600 hover:bg-red-500 text-white shadow-red-950/80 scale-95 border-2 border-white animate-pulse'
+                  : 'bg-gradient-to-r from-red-700 via-red-600 to-red-800 hover:from-red-600 hover:to-red-700 text-white border border-red-500/40 shadow-red-950/60 active:scale-95'
               }`}
               title="Hold to Speak (or hold Spacebar)"
             >
@@ -617,21 +635,21 @@ export const App: React.FC = () => {
             <form onSubmit={handleSendMessage} className="flex-1 flex items-center gap-2">
               <input
                 type="text"
-                placeholder="Ask ARHIEA anything or give a command (e.g. 'What do you see?', 'Where is my phone?')..."
+                placeholder="Ask ARHIA anything (e.g. 'What do you see?', 'Emergency assistance', 'Help with brake failure')..."
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
-                className="flex-1 px-4 py-2.5 text-xs sm:text-sm rounded-2xl bg-slate-950/70 border border-slate-700/60 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/30 transition shadow-inner"
+                className="flex-1 px-4 py-2.5 text-xs sm:text-sm rounded-2xl bg-neutral-900/90 border border-neutral-700/70 text-neutral-100 placeholder-neutral-500 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500/40 transition shadow-inner"
               />
               <button
                 type="submit"
                 disabled={!inputText.trim()}
-                className="p-3 rounded-2xl bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-white disabled:opacity-30 disabled:hover:from-cyan-600 disabled:hover:to-indigo-600 transition-all duration-200 shadow-md active:scale-95 shrink-0"
+                className="p-3 rounded-2xl bg-gradient-to-r from-red-700 to-red-600 hover:from-red-600 hover:to-red-500 text-white disabled:opacity-30 disabled:hover:from-red-700 transition-all duration-200 shadow-md active:scale-95 shrink-0"
               >
                 <Send className="w-4 h-4" />
               </button>
             </form>
           </div>
-          <div className="max-w-4xl mx-auto flex items-center justify-between px-6 pt-1 text-[10px] font-mono text-slate-500">
+          <div className="max-w-4xl mx-auto flex items-center justify-between px-6 pt-1 text-[10px] font-mono text-neutral-500">
             <span>Hold Spacebar for Voice Core</span>
             <span>Press Enter to send</span>
           </div>

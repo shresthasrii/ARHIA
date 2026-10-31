@@ -54,3 +54,6 @@ Thumbs.db
 # Nested archives / duplicate unzips
 SU/
 SU.zip
+
+# Emergency SOS generated reports
+ARHIEA_SOS_REPORT_*.txt

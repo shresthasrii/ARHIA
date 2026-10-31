@@ -27,17 +27,17 @@ export const AccessibilityBar: React.FC<AccessibilityBarProps> = ({
   onToggleSimplifiedMode
 }) => {
   return (
-    <div className="flex items-center justify-between px-4 py-2 bg-slate-950/80 border-b border-slate-800 text-xs text-slate-300">
-      <div className="flex items-center gap-2 font-semibold text-aura-cyan">
+    <div className="flex items-center justify-between px-4 py-2 bg-neutral-950/90 border-b border-neutral-800 text-xs text-neutral-300">
+      <div className="flex items-center gap-2 font-semibold text-red-400">
         <Sliders className="w-3.5 h-3.5" />
-        <span className="hidden sm:inline">Inclusive Accessibility (SIH):</span>
+        <span className="hidden sm:inline">Inclusive Accessibility Suite:</span>
       </div>
 
       <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
         <button
           onClick={onToggleHighContrast}
           className={`flex items-center gap-1 px-2.5 py-1 rounded-lg border transition ${
-            highContrast ? 'bg-cyan-500 text-black border-cyan-400 font-bold' : 'bg-slate-900 border-slate-700 text-slate-300'
+            highContrast ? 'bg-red-600 text-white border-red-500 font-bold' : 'bg-neutral-900 border-neutral-700 text-neutral-300 hover:border-neutral-500'
           }`}
           title="High contrast for visual clarity"
         >
@@ -48,7 +48,7 @@ export const AccessibilityBar: React.FC<AccessibilityBarProps> = ({
         <button
           onClick={onToggleLargeFont}
           className={`flex items-center gap-1 px-2.5 py-1 rounded-lg border transition ${
-            largeFont ? 'bg-cyan-500 text-black border-cyan-400 font-bold' : 'bg-slate-900 border-slate-700 text-slate-300'
+            largeFont ? 'bg-red-600 text-white border-red-500 font-bold' : 'bg-neutral-900 border-neutral-700 text-neutral-300 hover:border-neutral-500'
           }`}
           title="Enlarge text"
         >
@@ -59,7 +59,7 @@ export const AccessibilityBar: React.FC<AccessibilityBarProps> = ({
         <button
           onClick={onToggleDyslexicFont}
           className={`flex items-center gap-1 px-2.5 py-1 rounded-lg border transition ${
-            dyslexicFont ? 'bg-cyan-500 text-black border-cyan-400 font-bold' : 'bg-slate-900 border-slate-700 text-slate-300'
+            dyslexicFont ? 'bg-red-600 text-white border-red-500 font-bold' : 'bg-neutral-900 border-neutral-700 text-neutral-300 hover:border-neutral-500'
           }`}
           title="Dyslexia friendly font"
         >
@@ -69,7 +69,7 @@ export const AccessibilityBar: React.FC<AccessibilityBarProps> = ({
         <button
           onClick={onToggleVoiceFirst}
           className={`flex items-center gap-1 px-2.5 py-1 rounded-lg border transition ${
-            voiceFirst ? 'bg-cyan-500 text-black border-cyan-400 font-bold' : 'bg-slate-900 border-slate-700 text-slate-300'
+            voiceFirst ? 'bg-red-600 text-white border-red-500 font-bold' : 'bg-neutral-900 border-neutral-700 text-neutral-300 hover:border-neutral-500'
           }`}
           title="Voice-first automatic speech readout"
         >
@@ -80,7 +80,7 @@ export const AccessibilityBar: React.FC<AccessibilityBarProps> = ({
         <button
           onClick={onToggleSimplifiedMode}
           className={`flex items-center gap-1 px-2.5 py-1 rounded-lg border transition ${
-            simplifiedMode ? 'bg-amber-500 text-black border-amber-400 font-bold' : 'bg-slate-900 border-slate-700 text-slate-300'
+            simplifiedMode ? 'bg-neutral-700 text-white border-neutral-400 font-bold' : 'bg-neutral-900 border-neutral-700 text-neutral-300 hover:border-neutral-500'
           }`}
           title="Simplified cognitive mode with low clutter"
         >

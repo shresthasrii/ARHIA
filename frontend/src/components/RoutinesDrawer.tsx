@@ -43,14 +43,14 @@ export const RoutinesDrawer: React.FC<RoutinesDrawerProps> = ({ isOpen, onClose 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-y-0 right-0 z-40 w-full sm:w-96 glass-panel border-l border-cyan-500/30 shadow-2xl p-5 flex flex-col justify-between animate-slide-left">
+    <div className="fixed inset-y-0 right-0 z-40 w-full sm:w-96 glass-panel border-l border-neutral-800 shadow-2xl p-5 flex flex-col justify-between animate-slide-left">
       <div>
-        <div className="flex items-center justify-between pb-4 border-b border-slate-700/60 mb-4">
-          <div className="flex items-center gap-2 text-aura-purple">
-            <Workflow className="w-5 h-5" />
-            <h2 className="text-base font-bold text-slate-100">Learned Routines (SIH)</h2>
+        <div className="flex items-center justify-between pb-4 border-b border-neutral-800 mb-4">
+          <div className="flex items-center gap-2 text-neutral-300">
+            <Workflow className="w-5 h-5 text-red-500" />
+            <h2 className="text-base font-bold text-neutral-100">Learned Routines</h2>
           </div>
-          <button onClick={onClose} className="p-1.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition">
+          <button onClick={onClose} className="p-1.5 rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-800 transition">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -58,16 +58,16 @@ export const RoutinesDrawer: React.FC<RoutinesDrawerProps> = ({ isOpen, onClose 
         {/* Proactive Suggestions */}
         {suggestions.length > 0 && (
           <div className="mb-6 space-y-2">
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-aura-amber uppercase tracking-wider">
-              <Sparkles className="w-3.5 h-3.5" />
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-neutral-400 uppercase tracking-wider">
+              <Sparkles className="w-3.5 h-3.5 text-red-400" />
               <span>Proactive Habit Suggestions</span>
             </div>
             {suggestions.map((s) => (
-              <div key={s.id} className="p-3 rounded-xl bg-amber-950/40 border border-amber-500/40 space-y-2">
-                <p className="text-xs text-amber-200">{s.message}</p>
+              <div key={s.id} className="p-3 rounded-xl bg-neutral-900 border border-neutral-700 space-y-2">
+                <p className="text-xs text-neutral-200">{s.message}</p>
                 <button
                   onClick={() => handleExecuteSuggestion(s.target)}
-                  className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/40 border border-amber-500/40 text-amber-300 text-xs font-medium transition active:scale-95"
+                  className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-red-950/80 hover:bg-red-900/90 border border-red-500/50 text-red-300 text-xs font-medium transition active:scale-95"
                 >
                   <Check className="w-3.5 h-3.5" />
                   <span>Yes, open {s.target}</span>
@@ -79,19 +79,19 @@ export const RoutinesDrawer: React.FC<RoutinesDrawerProps> = ({ isOpen, onClose 
 
         {/* Routines Table */}
         <div className="space-y-2 max-h-[55vh] overflow-y-auto pr-1">
-          <h3 className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Tracked Frequency</h3>
+          <h3 className="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-2">Tracked Frequency</h3>
           {routines.length === 0 ? (
-            <div className="text-center py-8 text-slate-500 text-xs">
-              No routines learned yet. As you use applications throughout the day, ARHIEA learns usage frequency safely.
+            <div className="text-center py-8 text-neutral-500 text-xs">
+              No routines learned yet. As you interact with applications, ARHIA learns usage patterns safely.
             </div>
           ) : (
             routines.map((r) => (
-              <div key={r.id} className="flex items-center justify-between p-2.5 rounded-xl glass-card text-xs">
+              <div key={r.id} className="flex items-center justify-between p-2.5 rounded-xl glass-card text-xs border border-neutral-800">
                 <div>
-                  <span className="font-semibold text-slate-200">{r.target}</span>
-                  <span className="text-slate-400 text-[11px] ml-2">({r.time_of_day})</span>
+                  <span className="font-semibold text-neutral-200">{r.target}</span>
+                  <span className="text-neutral-400 text-[11px] ml-2">({r.time_of_day})</span>
                 </div>
-                <span className="px-2 py-0.5 rounded-full bg-cyan-950/80 border border-cyan-500/30 text-aura-cyan text-[10px] font-mono font-bold">
+                <span className="px-2 py-0.5 rounded-full bg-red-950/80 border border-red-500/40 text-red-400 text-[10px] font-mono font-bold">
                   {r.frequency}x
                 </span>
               </div>
@@ -100,10 +100,10 @@ export const RoutinesDrawer: React.FC<RoutinesDrawerProps> = ({ isOpen, onClose 
         </div>
       </div>
 
-      <div className="pt-4 border-t border-slate-700/60 flex items-center justify-between">
+      <div className="pt-4 border-t border-neutral-800 flex items-center justify-between">
         <button
           onClick={handleClearAll}
-          className="flex items-center gap-1.5 text-xs text-rose-400 hover:text-rose-300 transition"
+          className="flex items-center gap-1.5 text-xs text-red-400 hover:text-red-300 transition"
         >
           <Trash2 className="w-3.5 h-3.5" />
           <span>Clear Learned Routines</span>

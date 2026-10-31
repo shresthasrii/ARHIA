@@ -7,36 +7,40 @@ interface AudioWaveformProps {
 }
 
 export const AudioWaveform: React.FC<AudioWaveformProps> = ({ state, isPushToTalkActive }) => {
-  const isActive = isPushToTalkActive || state === 'LISTENING' || state === 'SPEAKING' || state === 'THINKING';
-  const bars = [16, 28, 42, 24, 38, 54, 30, 48, 20, 36, 50, 22];
+  const isActive = state === 'SPEAKING' || state === 'LISTENING' || isPushToTalkActive;
+  if (!isActive) return null;
 
-  let colorClass = 'bg-slate-600';
-  if (isPushToTalkActive || state === 'LISTENING') {
-    colorClass = 'bg-aura-rose shadow-[0_0_8px_#f43f5e]';
-  } else if (state === 'SPEAKING') {
-    colorClass = 'bg-aura-cyan shadow-[0_0_8px_#00f0ff]';
-  } else if (state === 'THINKING' || state === 'EXECUTING') {
-    colorClass = 'bg-aura-amber shadow-[0_0_8px_#ffb300]';
-  }
+  const isSpeaking = state === 'SPEAKING';
+  const barColor = isSpeaking ? 'bg-red-500' : 'bg-red-400';
+  const barColorAlt = isSpeaking ? 'bg-neutral-400' : 'bg-neutral-300';
+
+  const bars = [
+    { delay: '0ms', h: 'h-2' },
+    { delay: '80ms', h: 'h-4' },
+    { delay: '160ms', h: 'h-6' },
+    { delay: '240ms', h: 'h-4' },
+    { delay: '320ms', h: 'h-3' },
+    { delay: '80ms', h: 'h-5' },
+    { delay: '160ms', h: 'h-7' },
+    { delay: '240ms', h: 'h-5' },
+    { delay: '320ms', h: 'h-3' },
+    { delay: '400ms', h: 'h-6' },
+    { delay: '0ms', h: 'h-4' },
+    { delay: '120ms', h: 'h-5' },
+    { delay: '240ms', h: 'h-3' },
+    { delay: '360ms', h: 'h-6' },
+    { delay: '480ms', h: 'h-2' },
+  ];
 
   return (
-    <div className="flex items-center justify-center gap-1.5 h-10 px-4 py-1">
-      {bars.map((height, idx) => {
-        const dynamicHeight = isActive
-          ? Math.max(12, Math.floor(height * (0.6 + 0.4 * Math.sin((idx + Date.now() / 150)))))
-          : 6;
-
-        return (
-          <div
-            key={idx}
-            className={`w-1.5 rounded-full transition-all duration-150 ${colorClass}`}
-            style={{
-              height: `${dynamicHeight}px`,
-              animation: isActive ? `wave 1s ease-in-out infinite ${idx * 0.08}s` : 'none'
-            }}
-          />
-        );
-      })}
+    <div className="flex items-center justify-center gap-0.5 px-4 py-1.5 shrink-0">
+      {bars.map((bar, i) => (
+        <span
+          key={i}
+          className={`w-1 rounded-full animate-bounce transition-all duration-300 ${i % 2 === 0 ? barColor : barColorAlt} ${bar.h}`}
+          style={{ animationDelay: bar.delay }}
+        />
+      ))}
     </div>
   );
 };

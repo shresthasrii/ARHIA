@@ -157,7 +157,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
   // Calculate Password Strength (0-100)
   const getPasswordStrength = (pwd: string): { score: number; label: string; color: string } => {
-    if (!pwd) return { score: 0, label: 'Empty', color: 'bg-slate-700' };
+    if (!pwd) return { score: 0, label: 'Empty', color: 'bg-neutral-700' };
     let score = 0;
     if (pwd.length >= 6) score += 25;
     if (pwd.length >= 10) score += 25;
@@ -167,7 +167,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
     if (score < 40) return { score, label: 'Weak', color: 'bg-rose-500' };
     if (score < 70) return { score, label: 'Medium', color: 'bg-amber-400' };
-    if (score < 90) return { score, label: 'Strong', color: 'bg-cyan-400' };
+    if (score < 90) return { score, label: 'Strong', color: 'bg-red-500' };
     return { score: 100, label: 'Ironclad', color: 'bg-emerald-400' };
   };
 
@@ -405,7 +405,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-2xl animate-fade-in select-none">
-      <div className="relative w-full max-w-xl bg-slate-900/95 border border-slate-700/80 rounded-3xl p-5 sm:p-7 shadow-2xl shadow-cyan-950/60 text-slate-100 overflow-hidden backdrop-blur-2xl max-h-[92vh] flex flex-col transition-all duration-300">
+      <div className="relative w-full max-w-xl bg-neutral-900/95 border border-neutral-700/80 rounded-3xl p-5 sm:p-7 shadow-2xl shadow-red-950/60 text-neutral-100 overflow-hidden backdrop-blur-2xl max-h-[92vh] flex flex-col transition-all duration-300">
         
         {/* Animated Top Google Material Shimmer Bar when Loading */}
         {isLoading && (
@@ -413,13 +413,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         )}
 
         {/* Ambient Top Glow */}
-        <div className="absolute -top-24 -left-24 w-60 h-60 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -top-24 -left-24 w-60 h-60 bg-red-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -top-24 -right-24 w-60 h-60 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
 
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/80 transition-all duration-200"
+          className="absolute top-4 right-4 p-2 rounded-xl text-neutral-400 hover:text-white hover:bg-neutral-800/80 transition-all duration-200"
           title="Close dialog"
         >
           <X className="w-4 h-4" />
@@ -427,32 +427,32 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
         {/* Header */}
         <div className="flex items-center gap-3.5 mb-5 shrink-0">
-          <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-cyan-500 via-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-lg shadow-cyan-500/20 border border-cyan-400/30">
+          <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-cyan-500 via-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-lg shadow-red-500/20 border border-red-500/30">
             <ShieldCheck className="w-6 h-6" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-base sm:text-lg font-bold text-slate-100 tracking-wide">
+              <h2 className="text-base sm:text-lg font-bold text-neutral-100 tracking-wide">
                 ARHIEA Identity & Security Center
               </h2>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-emerald-400 font-semibold">
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-950/80 border border-neutral-600/40 text-emerald-400 font-semibold">
                 FIPS-PBKDF2
               </span>
             </div>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-neutral-400">
               Genuine Google login, user preferences & adaptive memory synchronization
             </p>
           </div>
         </div>
 
         {/* Navigation Tabs with Smooth Pill Slider */}
-        <div className="flex rounded-2xl bg-slate-950/80 p-1 mb-5 border border-slate-800/80 shrink-0 text-xs font-semibold">
+        <div className="flex rounded-2xl bg-neutral-950/80 p-1 mb-5 border border-neutral-800/80 shrink-0 text-xs font-semibold">
           <button
             onClick={() => { setActiveTab('google'); setGoogleView('chooser'); }}
             className={`flex-1 py-2 rounded-xl transition-all duration-200 flex items-center justify-center gap-1.5 ${
               activeTab === 'google'
-                ? 'bg-gradient-to-r from-slate-800 to-slate-700 text-white shadow-md'
-                : 'text-slate-400 hover:text-slate-200'
+                ? 'bg-gradient-to-r from-neutral-800 to-neutral-700 text-white shadow-md'
+                : 'text-neutral-400 hover:text-neutral-200'
             }`}
           >
             {/* Google Logo Icon */}
@@ -469,8 +469,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             onClick={() => setActiveTab('signin')}
             className={`flex-1 py-2 rounded-xl transition-all duration-200 ${
               activeTab === 'signin'
-                ? 'bg-gradient-to-r from-slate-800 to-slate-700 text-white shadow-md'
-                : 'text-slate-400 hover:text-slate-200'
+                ? 'bg-gradient-to-r from-neutral-800 to-neutral-700 text-white shadow-md'
+                : 'text-neutral-400 hover:text-neutral-200'
             }`}
           >
             Email Login
@@ -480,8 +480,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             onClick={() => setActiveTab('signup')}
             className={`flex-1 py-2 rounded-xl transition-all duration-200 ${
               activeTab === 'signup'
-                ? 'bg-gradient-to-r from-slate-800 to-slate-700 text-white shadow-md'
-                : 'text-slate-400 hover:text-slate-200'
+                ? 'bg-gradient-to-r from-neutral-800 to-neutral-700 text-white shadow-md'
+                : 'text-neutral-400 hover:text-neutral-200'
             }`}
           >
             Create Account
@@ -492,8 +492,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               onClick={() => setActiveTab('profile')}
               className={`flex-1 py-2 rounded-xl transition-all duration-200 ${
                 activeTab === 'profile'
-                  ? 'bg-gradient-to-r from-cyan-900/60 to-indigo-900/60 text-cyan-200 border border-cyan-500/40 shadow-md'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-gradient-to-r from-red-950/70 to-neutral-900/70 text-red-200 border border-red-500/40 shadow-md'
+                  : 'text-neutral-400 hover:text-neutral-200'
               }`}
             >
               My Profile
@@ -512,8 +512,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               {googleView === 'chooser' && (
                 <>
                   {/* Google Brand Header Box */}
-                  <div className="p-4 rounded-2xl bg-white text-slate-800 shadow-md border border-slate-200/80 transition-all">
-                    <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+                  <div className="p-4 rounded-2xl bg-white text-neutral-800 shadow-md border border-neutral-200/80 transition-all">
+                    <div className="flex items-center justify-between pb-3 border-b border-neutral-200">
                       <div className="flex items-center gap-2">
                         {/* Official Google G */}
                         <svg className="w-5 h-5" viewBox="0 0 24 24">
@@ -522,39 +522,39 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                           <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
                           <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
                         </svg>
-                        <span className="font-medium text-xs tracking-tight text-slate-600">Sign in with Google</span>
+                        <span className="font-medium text-xs tracking-tight text-neutral-600">Sign in with Google</span>
                       </div>
-                      <span className="text-[10px] text-slate-500 font-mono">Google Identity v2</span>
+                      <span className="text-[10px] text-neutral-500 font-mono">Google Identity v2</span>
                     </div>
 
                     <div className="pt-3 pb-1">
-                      <h3 className="text-sm font-semibold text-slate-900">Choose an account</h3>
-                      <p className="text-xs text-slate-500">to continue to <strong className="text-slate-800">ARHIEA Assistant</strong></p>
+                      <h3 className="text-sm font-semibold text-neutral-900">Choose an account</h3>
+                      <p className="text-xs text-neutral-500">to continue to <strong className="text-neutral-800">ARHIEA Assistant</strong></p>
                     </div>
 
                     {/* Account Chooser List */}
-                    <div className="mt-3 divide-y divide-slate-100">
+                    <div className="mt-3 divide-y divide-neutral-100">
                       {savedAccounts.map((acc, idx) => (
                         <button
                           key={idx}
                           onClick={() => handleGoogleLogin(acc.name, acc.email, acc.role, acc.avatar_url)}
                           disabled={isLoading}
-                          className="w-full flex items-center justify-between py-2.5 px-2 hover:bg-slate-50 rounded-xl transition text-left group"
+                          className="w-full flex items-center justify-between py-2.5 px-2 hover:bg-neutral-50 rounded-xl transition text-left group"
                         >
                           <div className="flex items-center gap-3">
                             <img
                               src={acc.avatar_url}
                               alt={acc.name}
-                              className="w-8 h-8 rounded-full border border-slate-200 object-cover"
+                              className="w-8 h-8 rounded-full border border-neutral-200 object-cover"
                             />
                             <div>
-                              <p className="text-xs font-semibold text-slate-900 group-hover:text-blue-600 transition">
+                              <p className="text-xs font-semibold text-neutral-900 group-hover:text-neutral-700 transition">
                                 {acc.name}
                               </p>
-                              <p className="text-[11px] text-slate-500 font-mono">{acc.email}</p>
+                              <p className="text-[11px] text-neutral-500 font-mono">{acc.email}</p>
                             </div>
                           </div>
-                          <span className="text-[10px] text-slate-400 font-mono px-2 py-0.5 rounded-full bg-slate-100 group-hover:bg-blue-50 group-hover:text-blue-600 transition">
+                          <span className="text-[10px] text-neutral-400 font-mono px-2 py-0.5 rounded-full bg-neutral-100 group-hover:bg-neutral-100 group-hover:text-neutral-700 transition">
                             {acc.role}
                           </span>
                         </button>
@@ -563,9 +563,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       {/* Use Another Google Account */}
                       <button
                         onClick={() => setGoogleView('custom')}
-                        className="w-full flex items-center gap-3 py-2.5 px-2 hover:bg-slate-50 rounded-xl transition text-left text-slate-700 hover:text-blue-600"
+                        className="w-full flex items-center gap-3 py-2.5 px-2 hover:bg-neutral-50 rounded-xl transition text-left text-neutral-700 hover:text-neutral-700"
                       >
-                        <div className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-500">
+                        <div className="w-8 h-8 rounded-full bg-neutral-100 border border-neutral-200 flex items-center justify-center text-neutral-500">
                           <UserPlus className="w-4 h-4" />
                         </div>
                         <span className="text-xs font-medium">Use another Google account</span>
@@ -573,9 +573,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     </div>
 
                     {/* Google Consent Notice */}
-                    <div className="mt-4 pt-3 border-t border-slate-100 text-[10px] text-slate-500 leading-relaxed">
+                    <div className="mt-4 pt-3 border-t border-neutral-100 text-[10px] text-neutral-500 leading-relaxed">
                       To continue, Google will share your name, email address, and profile picture with ARHIEA.
-                      See ARHIEA's <span className="text-blue-600 underline cursor-pointer">Privacy Policy</span> and <span className="text-blue-600 underline cursor-pointer">Terms of Service</span>.
+                      See ARHIEA's <span className="text-neutral-700 underline cursor-pointer">Privacy Policy</span> and <span className="text-neutral-700 underline cursor-pointer">Terms of Service</span>.
                     </div>
                   </div>
 
@@ -583,7 +583,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   <button
                     onClick={() => handleGoogleLogin()}
                     disabled={isLoading}
-                    className="w-full flex items-center justify-center gap-3 px-5 py-3.5 rounded-2xl bg-white hover:bg-slate-100 text-slate-900 font-bold text-xs tracking-wide transition-all shadow-lg hover:shadow-white/20 active:scale-98 disabled:opacity-50"
+                    className="w-full flex items-center justify-center gap-3 px-5 py-3.5 rounded-2xl bg-white hover:bg-neutral-100 text-neutral-900 font-bold text-xs tracking-wide transition-all shadow-lg hover:shadow-white/20 active:scale-98 disabled:opacity-50"
                   >
                     <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
                       <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
@@ -595,17 +595,17 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   </button>
 
                   {/* Settings / Client ID configuration link */}
-                  <div className="flex items-center justify-between px-1 text-[11px] text-slate-400">
+                  <div className="flex items-center justify-between px-1 text-[11px] text-neutral-400">
                     <button
                       onClick={() => setGoogleView('oauth_settings')}
-                      className="text-cyan-400 hover:text-cyan-300 transition flex items-center gap-1"
+                      className="text-red-400 hover:text-red-300 transition flex items-center gap-1"
                     >
                       <Settings className="w-3 h-3" />
                       <span>Custom Google Cloud Client ID</span>
                     </button>
                     <button
                       onClick={handleContinueAsGuest}
-                      className="text-slate-400 hover:text-slate-200 transition"
+                      className="text-neutral-400 hover:text-neutral-200 transition"
                     >
                       Skip (Guest Mode)
                     </button>
@@ -615,21 +615,21 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
               {/* View 2: Custom Google Account Input */}
               {googleView === 'custom' && (
-                <form onSubmit={handleCustomGoogleSubmit} className="space-y-3.5 animate-fade-in p-4 rounded-2xl bg-white text-slate-800 shadow-md">
-                  <div className="flex items-center justify-between pb-2 border-b border-slate-200">
+                <form onSubmit={handleCustomGoogleSubmit} className="space-y-3.5 animate-fade-in p-4 rounded-2xl bg-white text-neutral-800 shadow-md">
+                  <div className="flex items-center justify-between pb-2 border-b border-neutral-200">
                     <button
                       type="button"
                       onClick={() => setGoogleView('chooser')}
-                      className="flex items-center gap-1 text-xs text-blue-600 hover:underline"
+                      className="flex items-center gap-1 text-xs text-neutral-700 hover:underline"
                     >
                       <ArrowLeft className="w-3.5 h-3.5" />
                       <span>Back to accounts</span>
                     </button>
-                    <span className="text-[11px] text-slate-500 font-medium">Google Sign In</span>
+                    <span className="text-[11px] text-neutral-500 font-medium">Google Sign In</span>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block text-xs font-semibold text-neutral-700 mb-1">
                       Your Google Email Address *
                     </label>
                     <input
@@ -638,29 +638,29 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       placeholder="e.g. yourname@gmail.com"
                       value={customGoogleEmail}
                       onChange={(e) => setCustomGoogleEmail(e.target.value)}
-                      className="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                      className="w-full px-3 py-2 text-xs rounded-xl bg-neutral-50 border border-neutral-300 text-neutral-900 placeholder-neutral-400 focus:outline-none focus:border-neutral-600 focus:ring-1 focus:ring-blue-500"
                     />
                   </div>
 
                   <div className="grid grid-cols-2 gap-2.5">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1">Display Name</label>
+                      <label className="block text-xs font-semibold text-neutral-700 mb-1">Display Name</label>
                       <input
                         type="text"
                         placeholder="e.g. John Doe"
                         value={customGoogleName}
                         onChange={(e) => setCustomGoogleName(e.target.value)}
-                        className="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500"
+                        className="w-full px-3 py-2 text-xs rounded-xl bg-neutral-50 border border-neutral-300 text-neutral-900 placeholder-neutral-400 focus:outline-none focus:border-neutral-600"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1">Role / Occupation</label>
+                      <label className="block text-xs font-semibold text-neutral-700 mb-1">Role / Occupation</label>
                       <input
                         type="text"
                         placeholder="e.g. Engineer"
                         value={customGoogleRole}
                         onChange={(e) => setCustomGoogleRole(e.target.value)}
-                        className="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500"
+                        className="w-full px-3 py-2 text-xs rounded-xl bg-neutral-50 border border-neutral-300 text-neutral-900 placeholder-neutral-400 focus:outline-none focus:border-neutral-600"
                       />
                     </div>
                   </div>
@@ -677,31 +677,31 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
               {/* View 3: Google Cloud OAuth 2.0 Client ID Settings */}
               {googleView === 'oauth_settings' && (
-                <div className="space-y-3 animate-fade-in p-4 rounded-2xl bg-slate-950/80 border border-slate-800 text-xs">
-                  <div className="flex items-center justify-between pb-2 border-b border-slate-800">
+                <div className="space-y-3 animate-fade-in p-4 rounded-2xl bg-neutral-950/80 border border-neutral-800 text-xs">
+                  <div className="flex items-center justify-between pb-2 border-b border-neutral-800">
                     <button
                       type="button"
                       onClick={() => setGoogleView('chooser')}
-                      className="flex items-center gap-1 text-cyan-400 hover:text-cyan-300"
+                      className="flex items-center gap-1 text-red-400 hover:text-red-300"
                     >
                       <ArrowLeft className="w-3.5 h-3.5" />
                       <span>Back to Google Sign-In</span>
                     </button>
-                    <span className="text-[10px] font-mono text-slate-400">OAuth 2.0 Config</span>
+                    <span className="text-[10px] font-mono text-neutral-400">OAuth 2.0 Config</span>
                   </div>
 
-                  <p className="text-slate-300 text-[11px] leading-relaxed">
+                  <p className="text-neutral-300 text-[11px] leading-relaxed">
                     Optionally link your custom Google Cloud Console OAuth 2.0 Web Client ID to enable direct cloud redirect authentication.
                   </p>
 
                   <div>
-                    <label className="block text-[11px] font-semibold text-slate-300 mb-1">Google OAuth Client ID</label>
+                    <label className="block text-[11px] font-semibold text-neutral-300 mb-1">Google OAuth Client ID</label>
                     <input
                       type="text"
                       placeholder="e.g. 123456789-abcdef.apps.googleusercontent.com"
                       value={googleClientId}
                       onChange={(e) => setGoogleClientId(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 font-mono text-[11px] focus:outline-none focus:border-cyan-400"
+                      className="w-full px-3 py-2 rounded-xl bg-neutral-900 border border-neutral-700 text-neutral-100 font-mono text-[11px] focus:outline-none focus:border-red-500"
                     />
                   </div>
 
@@ -711,7 +711,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       setMessage({ text: 'Google Client ID saved locally.', type: 'success' });
                       setTimeout(() => setGoogleView('chooser'), 700);
                     }}
-                    className="w-full py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs transition"
+                    className="w-full py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-semibold text-xs transition"
                   >
                     Save Client ID Configuration
                   </button>
@@ -726,56 +726,56 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           {activeTab === 'signin' && (
             <form onSubmit={handleEmailLogin} className="space-y-3.5 animate-fade-in">
               <div>
-                <label className="block text-[11px] font-semibold text-slate-300 mb-1">Email Address</label>
+                <label className="block text-[11px] font-semibold text-neutral-300 mb-1">Email Address</label>
                 <div className="relative">
-                  <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+                  <Mail className="w-4 h-4 text-neutral-400 absolute left-3 top-3" />
                   <input
                     type="email"
                     required
                     placeholder="user@example.com"
                     value={loginEmail}
                     onChange={(e) => setLoginEmail(e.target.value)}
-                    className="w-full pl-9 pr-3 py-2.5 text-xs rounded-xl bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition"
+                    className="w-full pl-9 pr-3 py-2.5 text-xs rounded-xl bg-neutral-950 border border-neutral-700 text-neutral-100 placeholder-neutral-500 focus:outline-none focus:border-red-500 transition"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-slate-300 mb-1">Password</label>
+                <label className="block text-[11px] font-semibold text-neutral-300 mb-1">Password</label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+                  <Lock className="w-4 h-4 text-neutral-400 absolute left-3 top-3" />
                   <input
                     type={showLoginPassword ? 'text' : 'password'}
                     required
                     placeholder="Enter account password"
                     value={loginPassword}
                     onChange={(e) => setLoginPassword(e.target.value)}
-                    className="w-full pl-9 pr-10 py-2.5 text-xs rounded-xl bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition"
+                    className="w-full pl-9 pr-10 py-2.5 text-xs rounded-xl bg-neutral-950 border border-neutral-700 text-neutral-100 placeholder-neutral-500 focus:outline-none focus:border-red-500 transition"
                   />
                   <button
                     type="button"
                     onClick={() => setShowLoginPassword(!showLoginPassword)}
-                    className="absolute right-3 top-3 text-slate-400 hover:text-slate-200 transition"
+                    className="absolute right-3 top-3 text-neutral-400 hover:text-neutral-200 transition"
                   >
                     {showLoginPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between text-[11px] text-slate-400">
+              <div className="flex items-center justify-between text-[11px] text-neutral-400">
                 <label className="flex items-center gap-2 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={rememberMe}
                     onChange={(e) => setRememberMe(e.target.checked)}
-                    className="rounded bg-slate-950 border-slate-700 text-cyan-500 focus:ring-0"
+                    className="rounded bg-neutral-950 border-neutral-700 text-red-500 focus:ring-0"
                   />
                   <span>Remember me</span>
                 </label>
                 <button
                   type="button"
                   onClick={() => setMessage({ text: 'Use your email credentials or Google SSO to access.', type: 'success' })}
-                  className="text-cyan-400 hover:underline"
+                  className="text-red-400 hover:underline"
                 >
                   Forgot password?
                 </button>
@@ -784,7 +784,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-white font-bold text-xs tracking-wider uppercase transition-all shadow-md active:scale-98 disabled:opacity-50"
+                className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-red-700 to-red-600 hover:from-cyan-500 hover:to-indigo-500 text-white font-bold text-xs tracking-wider uppercase transition-all shadow-md active:scale-98 disabled:opacity-50"
               >
                 <span>{isLoading ? loadingText : 'Sign In Securely'}</span>
               </button>
@@ -793,7 +793,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 <button
                   type="button"
                   onClick={handleContinueAsGuest}
-                  className="text-xs text-slate-400 hover:text-slate-200 transition"
+                  className="text-xs text-neutral-400 hover:text-neutral-200 transition"
                 >
                   Or Continue as Guest Observer &rarr;
                 </button>
@@ -808,32 +808,32 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             <form onSubmit={handleRegister} className="space-y-3 animate-fade-in">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-300 mb-1">Full Name *</label>
+                  <label className="block text-[11px] font-semibold text-neutral-300 mb-1">Full Name *</label>
                   <input
                     type="text"
                     required
                     placeholder="e.g. Alex Rivera"
                     value={regName}
                     onChange={(e) => setRegName(e.target.value)}
-                    className="w-full px-3 py-2 text-xs rounded-xl bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+                    className="w-full px-3 py-2 text-xs rounded-xl bg-neutral-950 border border-neutral-700 text-neutral-100 placeholder-neutral-500 focus:outline-none focus:border-red-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-300 mb-1">Email *</label>
+                  <label className="block text-[11px] font-semibold text-neutral-300 mb-1">Email *</label>
                   <input
                     type="email"
                     required
                     placeholder="user@example.com"
                     value={regEmail}
                     onChange={(e) => setRegEmail(e.target.value)}
-                    className="w-full px-3 py-2 text-xs rounded-xl bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+                    className="w-full px-3 py-2 text-xs rounded-xl bg-neutral-950 border border-neutral-700 text-neutral-100 placeholder-neutral-500 focus:outline-none focus:border-red-500"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-slate-300 mb-1">Password *</label>
+                <label className="block text-[11px] font-semibold text-neutral-300 mb-1">Password *</label>
                 <div className="relative">
                   <input
                     type={showRegPassword ? 'text' : 'password'}
@@ -841,12 +841,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     placeholder="Min 6 characters"
                     value={regPassword}
                     onChange={(e) => setRegPassword(e.target.value)}
-                    className="w-full pl-3 pr-8 py-2 text-xs rounded-xl bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+                    className="w-full pl-3 pr-8 py-2 text-xs rounded-xl bg-neutral-950 border border-neutral-700 text-neutral-100 placeholder-neutral-500 focus:outline-none focus:border-red-500"
                   />
                   <button
                     type="button"
                     onClick={() => setShowRegPassword(!showRegPassword)}
-                    className="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-200"
+                    className="absolute right-2.5 top-2.5 text-neutral-400 hover:text-neutral-200"
                   >
                     {showRegPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                   </button>
@@ -854,13 +854,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 {/* Dynamic Password Strength Bar */}
                 {regPassword && (
                   <div className="mt-1.5 flex items-center gap-2">
-                    <div className="flex-1 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                    <div className="flex-1 h-1.5 bg-neutral-800 rounded-full overflow-hidden">
                       <div
                         className={`h-full ${getPasswordStrength(regPassword).color} transition-all duration-300`}
                         style={{ width: `${getPasswordStrength(regPassword).score}%` }}
                       />
                     </div>
-                    <span className="text-[10px] font-mono text-slate-400">
+                    <span className="text-[10px] font-mono text-neutral-400">
                       {getPasswordStrength(regPassword).label}
                     </span>
                   </div>
@@ -869,31 +869,31 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-300 mb-1">Role / Occupation</label>
+                  <label className="block text-[11px] font-semibold text-neutral-300 mb-1">Role / Occupation</label>
                   <input
                     type="text"
                     placeholder="e.g. Lead AI Architect"
                     value={regRole}
                     onChange={(e) => setRegRole(e.target.value)}
-                    className="w-full px-3 py-2 text-xs rounded-xl bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+                    className="w-full px-3 py-2 text-xs rounded-xl bg-neutral-950 border border-neutral-700 text-neutral-100 placeholder-neutral-500 focus:outline-none focus:border-red-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-300 mb-1">City / Location</label>
+                  <label className="block text-[11px] font-semibold text-neutral-300 mb-1">City / Location</label>
                   <input
                     type="text"
                     placeholder="e.g. Bengaluru, India"
                     value={regLocation}
                     onChange={(e) => setRegLocation(e.target.value)}
-                    className="w-full px-3 py-2 text-xs rounded-xl bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+                    className="w-full px-3 py-2 text-xs rounded-xl bg-neutral-950 border border-neutral-700 text-neutral-100 placeholder-neutral-500 focus:outline-none focus:border-red-500"
                   />
                 </div>
               </div>
 
               {/* Holographic Avatar Selector */}
               <div>
-                <label className="block text-[11px] font-semibold text-slate-300 mb-1.5">Choose Holographic Avatar</label>
+                <label className="block text-[11px] font-semibold text-neutral-300 mb-1.5">Choose Holographic Avatar</label>
                 <div className="flex items-center gap-2 overflow-x-auto pb-1">
                   {AVATAR_OPTIONS.map((av, idx) => (
                     <button
@@ -902,8 +902,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       onClick={() => setSelectedAvatar(av)}
                       className={`w-9 h-9 rounded-xl border-2 transition-all p-0.5 shrink-0 ${
                         selectedAvatar === av
-                          ? 'border-cyan-400 scale-105 shadow-md shadow-cyan-500/30'
-                          : 'border-slate-800 hover:border-slate-600 opacity-70 hover:opacity-100'
+                          ? 'border-red-500 scale-105 shadow-md shadow-red-500/30'
+                          : 'border-neutral-800 hover:border-neutral-600 opacity-70 hover:opacity-100'
                       }`}
                     >
                       <img src={av} alt="Avatar" className="w-full h-full rounded-lg object-cover" />
@@ -924,20 +924,20 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     placeholder="Contact Name (e.g. Elena Vance)"
                     value={regEmergencyName}
                     onChange={(e) => setRegEmergencyName(e.target.value)}
-                    className="w-full px-3 py-1.5 text-xs rounded-lg bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400"
+                    className="w-full px-3 py-1.5 text-xs rounded-lg bg-neutral-950 border border-neutral-700 text-neutral-100 placeholder-neutral-500 focus:outline-none focus:border-amber-400"
                   />
                   <input
                     type="tel"
                     placeholder="Contact Phone Number"
                     value={regEmergencyPhone}
                     onChange={(e) => setRegEmergencyPhone(e.target.value)}
-                    className="w-full px-3 py-1.5 text-xs rounded-lg bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400"
+                    className="w-full px-3 py-1.5 text-xs rounded-lg bg-neutral-950 border border-neutral-700 text-neutral-100 placeholder-neutral-500 focus:outline-none focus:border-amber-400"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-slate-300 mb-1">
+                <label className="block text-[11px] font-semibold text-neutral-300 mb-1">
                   Preferences & Habits for ARHIEA's Memory
                 </label>
                 <textarea
@@ -945,14 +945,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   placeholder="e.g. Prefers concise spoken replies, remind me of daily habits..."
                   value={regNotes}
                   onChange={(e) => setRegNotes(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-xl bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+                  className="w-full px-3 py-2 text-xs rounded-xl bg-neutral-950 border border-neutral-700 text-neutral-100 placeholder-neutral-500 focus:outline-none focus:border-red-500"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs tracking-wider uppercase transition shadow-md active:scale-98 disabled:opacity-50"
+                className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-red-700 to-red-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs tracking-wider uppercase transition shadow-md active:scale-98 disabled:opacity-50"
               >
                 <span>{isLoading ? loadingText : 'Register & Sync All Details'}</span>
               </button>
@@ -965,34 +965,34 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           {activeTab === 'profile' && (
             <div className="space-y-4 animate-fade-in">
               {/* User Identity Banner */}
-              <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 flex items-center justify-between">
+              <div className="p-4 rounded-2xl bg-neutral-950/80 border border-neutral-800 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="relative">
                     {currentUser.avatar_url ? (
                       <img
                         src={currentUser.avatar_url}
                         alt={currentUser.name}
-                        className="w-12 h-12 rounded-2xl border-2 border-cyan-400/50 object-cover shadow-md shadow-cyan-500/20"
+                        className="w-12 h-12 rounded-2xl border-2 border-red-500/50 object-cover shadow-md shadow-red-500/20"
                       />
                     ) : (
-                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-cyan-500 to-indigo-600 flex items-center justify-center text-white text-base font-bold shadow-md shadow-cyan-500/20">
+                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-red-700 to-red-600 flex items-center justify-center text-white text-base font-bold shadow-md shadow-red-500/20">
                         {currentUser.name ? currentUser.name.charAt(0) : 'U'}
                       </div>
                     )}
-                    <span className="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-slate-950" />
+                    <span className="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-neutral-950" />
                   </div>
 
                   <div>
-                    <h3 className="text-sm font-bold text-slate-100 flex items-center gap-1.5">
+                    <h3 className="text-sm font-bold text-neutral-100 flex items-center gap-1.5">
                       <span>{currentUser.name}</span>
                       {currentUser.auth_provider === 'google' && (
-                        <span className="text-[10px] px-1.5 py-0.2 rounded font-mono font-semibold bg-blue-950/80 border border-blue-500/50 text-blue-300">
+                        <span className="text-[10px] px-1.5 py-0.2 rounded font-mono font-semibold bg-neutral-900/80 border border-neutral-600/50 text-neutral-300">
                           Google Verified
                         </span>
                       )}
                     </h3>
-                    <p className="text-[11px] font-mono text-cyan-400">{currentUser.email || 'Local User'}</p>
-                    <p className="text-[10px] text-slate-400">{currentUser.role || 'User'} &bull; Provider: {currentUser.auth_provider}</p>
+                    <p className="text-[11px] font-mono text-red-400">{currentUser.email || 'Local User'}</p>
+                    <p className="text-[10px] text-neutral-400">{currentUser.role || 'User'} &bull; Provider: {currentUser.auth_provider}</p>
                   </div>
                 </div>
 
@@ -1013,16 +1013,16 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               </div>
 
               {/* Data Ingested into ARHIEA Memory */}
-              <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-3 text-xs">
-                <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-                  <span className="font-bold text-slate-300 flex items-center gap-1.5">
+              <div className="p-4 rounded-2xl bg-neutral-950/60 border border-neutral-800 space-y-3 text-xs">
+                <div className="flex items-center justify-between border-b border-neutral-800 pb-2">
+                  <span className="font-bold text-neutral-300 flex items-center gap-1.5">
                     <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                     <span>Synchronized Long-Term Memories in SQLite (arhiea.db)</span>
                   </span>
                   {!isEditingProfile ? (
                     <button
                       onClick={() => setIsEditingProfile(true)}
-                      className="inline-flex items-center gap-1 text-[11px] text-cyan-400 hover:text-cyan-300"
+                      className="inline-flex items-center gap-1 text-[11px] text-red-400 hover:text-red-300"
                     >
                       <Edit3 className="w-3 h-3" />
                       <span>Edit Info</span>
@@ -1040,17 +1040,17 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 </div>
 
                 {!isEditingProfile ? (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-slate-300">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-neutral-300">
                     <div>
-                      <span className="text-[10px] text-slate-500 block uppercase font-mono">Location</span>
-                      <span className="font-medium text-slate-200">{currentUser.location || 'Bengaluru, India'}</span>
+                      <span className="text-[10px] text-neutral-500 block uppercase font-mono">Location</span>
+                      <span className="font-medium text-neutral-200">{currentUser.location || 'Bengaluru, India'}</span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-slate-500 block uppercase font-mono">Phone</span>
-                      <span className="font-medium text-slate-200">{currentUser.phone || 'Not configured'}</span>
+                      <span className="text-[10px] text-neutral-500 block uppercase font-mono">Phone</span>
+                      <span className="font-medium text-neutral-200">{currentUser.phone || 'Not configured'}</span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-slate-500 block uppercase font-mono">Emergency Assistive Contact</span>
+                      <span className="text-[10px] text-neutral-500 block uppercase font-mono">Emergency Assistive Contact</span>
                       <span className="font-medium text-amber-300">
                         {currentUser.emergency_contact_name 
                           ? `${currentUser.emergency_contact_name} (${currentUser.emergency_contact_phone || 'No phone'})` 
@@ -1058,12 +1058,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       </span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-slate-500 block uppercase font-mono">Timezone</span>
-                      <span className="font-medium font-mono text-cyan-300">{currentUser.timezone || 'Asia/Kolkata'}</span>
+                      <span className="text-[10px] text-neutral-500 block uppercase font-mono">Timezone</span>
+                      <span className="font-medium font-mono text-red-300">{currentUser.timezone || 'Asia/Kolkata'}</span>
                     </div>
                     <div className="col-span-full">
-                      <span className="text-[10px] text-slate-500 block uppercase font-mono">Personal Preferences / System Prompt Injection</span>
-                      <p className="text-[11px] text-slate-300 italic bg-slate-900/60 p-2.5 rounded-xl mt-1 border border-slate-800">
+                      <span className="text-[10px] text-neutral-500 block uppercase font-mono">Personal Preferences / System Prompt Injection</span>
+                      <p className="text-[11px] text-neutral-300 italic bg-neutral-900/60 p-2.5 rounded-xl mt-1 border border-neutral-800">
                         "{currentUser.personal_notes || 'Standard executive assistant configuration with spatial grounding'}"
                       </p>
                     </div>
@@ -1076,14 +1076,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                         placeholder="Full Name"
                         value={editName}
                         onChange={(e) => setEditName(e.target.value)}
-                        className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs"
+                        className="px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-700 text-xs"
                       />
                       <input
                         type="text"
                         placeholder="Role / Title"
                         value={editRole}
                         onChange={(e) => setEditRole(e.target.value)}
-                        className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs"
+                        className="px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-700 text-xs"
                       />
                     </div>
                     <div className="grid grid-cols-2 gap-2">
@@ -1092,14 +1092,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                         placeholder="Location"
                         value={editLocation}
                         onChange={(e) => setEditLocation(e.target.value)}
-                        className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs"
+                        className="px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-700 text-xs"
                       />
                       <input
                         type="text"
                         placeholder="Phone"
                         value={editPhone}
                         onChange={(e) => setEditPhone(e.target.value)}
-                        className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs"
+                        className="px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-700 text-xs"
                       />
                     </div>
                     <div className="grid grid-cols-2 gap-2">
@@ -1108,14 +1108,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                         placeholder="Emergency Contact Name"
                         value={editEmergencyName}
                         onChange={(e) => setEditEmergencyName(e.target.value)}
-                        className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs"
+                        className="px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-700 text-xs"
                       />
                       <input
                         type="text"
                         placeholder="Emergency Contact Phone"
                         value={editEmergencyPhone}
                         onChange={(e) => setEditEmergencyPhone(e.target.value)}
-                        className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs"
+                        className="px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-700 text-xs"
                       />
                     </div>
                     <textarea
@@ -1123,7 +1123,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       placeholder="Personal notes & preferences"
                       value={editNotes}
                       onChange={(e) => setEditNotes(e.target.value)}
-                      className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs"
+                      className="w-full px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-700 text-xs"
                     />
                   </div>
                 )}
@@ -1138,7 +1138,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           <div
             className={`mt-4 p-2.5 rounded-xl text-xs font-medium text-center shrink-0 animate-fade-in ${
               message.type === 'success'
-                ? 'bg-emerald-950/80 border border-emerald-500/50 text-emerald-300'
+                ? 'bg-emerald-950/80 border border-neutral-600/50 text-emerald-300'
                 : 'bg-rose-950/80 border border-rose-500/50 text-rose-300'
             }`}
           >
@@ -1147,7 +1147,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         )}
 
         {/* Footer Security Badge */}
-        <div className="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500 shrink-0">
+        <div className="mt-4 pt-3 border-t border-neutral-800/80 flex items-center justify-between text-[11px] text-neutral-500 shrink-0">
           <div className="flex items-center gap-1.5">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
             <span>Encrypted SQLite Vault</span>
