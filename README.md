@@ -1,99 +1,89 @@
-# ARHIEA — ADAPTIVE HUMAN INTELLIGENCE EMERGENCY SYSTEM
+# ARHIA / ARHIEA — Adaptive Road and Human Intelligence Emergency Assistant
 
 **SIH Domain**: SIH2611 — Assistive Technologies and Inclusive Innovation  
 **Problem Statement ID**: SIH26204  
-**Problem Statement**: AI-Powered Personal Assistant for Proactive Daily Task Automation and Inclusive Accessibility
+**Problem Statement**: AI-Powered Personal Assistant for Proactive Daily Task Automation and Inclusive Accessibility  
+**One-Page Abstract**: See [PROJECT_ABSTRACT.md](./PROJECT_ABSTRACT.md)
 
 ---
 
 ## 🌟 Overview
 
-**ARHIEA** is an agentic Windows AI Personal Assistant that combines the conversational intelligence of **ChatGPT**, the voice/HUD personality of **JARVIS**, the operating system integration of **Windows Copilot**, real-time **Computer-Use Automation**, **Advanced Environmental Vision & Spatial Memory**, and **Inclusive Accessibility**.
+**ARHIA (ARHIEA)** is an agentic, multimodal Windows AI Personal Assistant designed for **real-time emergency response**, **environmental spatial perception**, **proactive desktop automation**, and **inclusive accessibility**.
+
+It pairs deterministic sub-millisecond local routing with frontier multimodal models (Google Gemini, Claude 3.5 Sonnet, GPT-4o, DeepSeek R1, Llama 3.3 via Direct Gemini API or OpenRouter), an embedded **Offline Neural Knowledge Engine**, and a **Black / Silver / Red HUD UI**.
 
 Users can speak or type naturally without memorizing commands:
-- *"What time is it?"* → Exact Windows system clock
-- *"Open Paint and draw a house"* → Autonomous MS Paint canvas illustration
-- *"Play Believer by Imagine Dragons"* → Direct YouTube playback
-- *"Give me directions to Bangalore Airport"* → Google Maps with auto-resolved location
-- *"Create a Python calculator on my Desktop"* → Generates complete working `.py` file
-- *"Where is the clock?"* → Queries short-term spatial visual memory
-- *"Remind me tomorrow at 5 PM to submit my assignment"* → User-defined reminder with real-time countdown
-- *"Start dictation"* → Continuous speech transcription & Word/Docx generation
-- *"Goodbye"* → Polite farewell & clean self-shutdown
+- *"Emergency SOS"* / *"Brake failure!"* / *"How to do CPR?"* → Instant offline road/medical triage protocols, 110 BPM CPR metronome, GPS SOS report on Desktop, and WhatsApp dispatch link
+- *"What time is it?"* → Exact Windows system clock (zero LLM hallucination)
+- *"What do you see?"* / *"Where is my phone?"* → Real-time YOLOv5m / YOLOX ONNX vision & spatial visual memory
+- *"Remember that my blood group is O+"* / *"What is CPR?"* → Persistent Neural Brain Studio continuous learning & recall
+- *"Book a flight to Delhi tomorrow"* → Multi-turn airport/IATA flight routing (Google Flights, MakeMyTrip, Skyscanner, Expedia)
+- *"Play Believer by Imagine Dragons"* → Direct YouTube playback card & launch
+- *"Give me directions to Bangalore Airport"* → Google Maps directions with auto-resolved origin
+- *"Create a Python calculator on my Desktop"* → Generates complete working `.py`, `.docx`, `.xlsx`, or `.md` files
+- *"Remind me tomorrow at 5 PM to submit my assignment"* → User-defined reminder with live countdown alerts
+- *"Goodbye"* → Polite farewell & graceful self-shutdown
 
 ---
 
 ## 🏗 Architecture
 
 ```
-                                  ┌─────────────────────────────────────────┐
-                                  │   ARHIEA Desktop UI (React + Tailwind)   │
-                                  │  - HUD / Push-to-Talk / Live Clock      │
-                                  │  - Chatbox / Camera Active Preview      │
-                                  │  - Visual Memory / Reminders / Routines │
-                                  │  - Accessibility (High-Contrast/Dyslexia│
-                                  └────────────────────┬────────────────────┘
+                                  ┌──────────────────────────────────────────┐
+                                  │   ARHIA Desktop UI (React 18 + Tailwind) │
+                                  │  - Black / Silver / Red HUD + AuraCore   │
+                                  │  - Emergency SOS Drawer + 110 BPM CPR    │
+                                  │  - Neural Brain Studio & Visual Memory   │
+                                  │  - Camera HUD (Live Detection Boxes)     │
+                                  │  - Accessibility (High-Contrast/Dyslexia)│
+                                  └────────────────────┬─────────────────────┘
                                                        │ WebSocket (/ws) & REST
                                                        ▼
-                                  ┌─────────────────────────────────────────┐
-                                  │           FastAPI Core Engine           │
-                                  └────────────────────┬────────────────────┘
+                                  ┌──────────────────────────────────────────┐
+                                  │           FastAPI Core Engine            │
+                                  └────────────────────┬─────────────────────┘
                                                        │
         ┌───────────────────┬──────────────────────────┼──────────────────────────┬───────────────────┐
         ▼                   ▼                          ▼                          ▼                   ▼
 ┌──────────────┐    ┌──────────────┐           ┌──────────────┐           ┌──────────────┐    ┌──────────────┐
 │  Perception  │    │  Intel Router│           │Visual Memory │           │Tool Registry │    │Assistant Svc │
 ├──────────────┤    ├──────────────┤           ├──────────────┤           ├──────────────┤    ├──────────────┤
-│• Microphone  │    │• Determin-   │           │• Scene Det   │           │• App Finder  │    │• Real Clock  │
-│  (VAD / STT) │    │  istic Fast  │           │• Object &    │           │• MS Paint    │    │• Reminders   │
-│• Web Audio   │    │  Local Path  │           │  Spatial Rel │           │• Browser     │    │  (Strictly   │
-│• Camera      │    │• OpenRouter  │           │• Semantic    │           │• YouTube     │    │   User-Def)  │
-│  (OpenCV)    │    │  LLM Agent   │           │  Retrieval   │           │• Google Maps │    │• Routines    │
-│• Screen Capture│  │• Web Search  │           │• Expiration  │           │• File Engine │    │• Memory      │
-│  (mss)       │    │  (DuckDuckGo)│           │  & Updates   │           │• PyAutoGUI   │    │• SAPI / Edge │
-└──────────────┘    └──────────────┘           └──────────────┘           └──────────────┘    │  TTS Engine  │
-                                                                                              └──────────────┘
+│• Web Speech  │    │• Determin-   │           │• YOLOv5m /   │           │• Emergency   │    │• Real Clock  │
+│  + Faster-   │    │  istic Fast  │           │  YOLOX ONNX  │           │  SOS & CPR   │    │• Reminders   │
+│  Whisper STT │    │  Local Path  │           │• LocateAny-  │           │• App Finder  │    │  (User-Def)  │
+│• Edge-TTS /  │    │• Gemini /    │           │  thing Hook  │           │• Flights/Maps│    │• Neural Brain│
+│  Windows SAPI│    │  OpenRouter  │           │• Spatial Rel │           │• YouTube     │    │  (24 Seeded) │
+│• OpenCV /    │    │• Open Knowl- │           │• Privacy     │           │• File Engine │    │• Routines    │
+│  mss Screen  │    │  edge + DDG  │           │  Shutter Det │           │• PyAutoGUI   │    │• PBKDF2 Auth │
+└──────────────┘    └──────────────┘           └──────────────┘           └──────────────┘    └──────────────┘
 ```
 
 ---
 
 ## 🚀 Key Capabilities
 
-### 1. Real Windows System Clock & Telemetry
-- Connected directly to Windows local system time (`datetime.now()`).
-- Live independent digital clock with seconds, date, and synchronization badge.
-- Zero LLM hallucination for time and date queries.
+### 1. Life-Safety & Road Emergency Center
+- **Voice & Dashboard SOS Beacon**: Captures GPS coordinates, pulls medical profile & emergency contacts, saves an incident report (`ARHIEA_SOS_REPORT_*.txt`) to Desktop, and builds a pre-filled WhatsApp dispatch link.
+- **Offline Emergency Protocols**: Instant action guidance for `brake_failure`, `aquaplaning`, `tyre_blowout`, `cpr`, `choking_heimlich`, `severe_bleeding`, `burns`, and `road_accident` Golden Hour triage.
+- **Interactive 110 BPM CPR Metronome**: Web Audio oscillator cadence + `30` compression counter in the Emergency Center.
 
-### 2. Environmental Vision & Spatial Visual Memory
-- **Camera OFF by default** with a prominent glowing `CAMERA ACTIVE` indicator when enabled.
-- **Continuous 24/7 Mode**: Real-time OpenCV video stream with local person/face detection.
-- **Short-Term Spatial Visual Memory**: Stores compact semantic representations of objects and their spatial relationships (`left`, `right`, `above`, `below`, `on`, `under`, `beside`, `near the window`, `on the blue wall`) without storing raw video.
-- Answers visual memory queries naturally: *"Where is my laptop?"* → *"It's on the table near the window."*
+### 2. Neural Brain Studio & Autonomous Knowledge Engine
+- **24 Pre-Seeded Curriculum Concepts** spanning Road & Emergency Intelligence, CS & AI, Physics, Biology, Math, and Space History (`backend/services/knowledge_engine.py`).
+- **Lifelong Learning**: Teach concepts conversationally, via the **AI Brain** UI drawer, or via CLI (`python train_knowledge.py`), plus document chunk ingestion and Wikipedia/DuckDuckGo auto-caching.
 
-### 3. Microsoft Paint Drawing Automation
-- Dynamically finds the MS Paint window and canvas dimensions.
-- Executes smooth coordinate mouse strokes for structured illustrations: `house`, `circle/sun`, `landscape`, `birthday_card`, `aura_text`, `geometric`.
+### 3. Environmental Vision & Spatial Visual Memory
+- **Camera OFF by default** with physical shutter / covered-lens detection (`is_frame_covered_or_blank`).
+- **Local ONNX Neural Inference**: Ships cached `yolov5m.onnx`, `yolov5s.onnx`, and `coco-yolox_tiny.onnx` in `backend/models_cache/` with live WebSocket bounding boxes (`live_detections`) and in-hand skin-overlap classification.
+- **Short-Term Spatial Visual Memory**: Stores semantic object placements (`in hand`, `on the desk`, `on the wall`, `on the bed`, `on the floor`) in SQLite without saving raw video.
 
-### 4. Application Discovery & Windows Control
-- Discovers installed Windows applications from Start Menu shortcuts (`.lnk`), Program Files, and Registry.
-- Supports aliases: `Chrome`, `VS Code`, `Spotify`, `Discord`, `WhatsApp`, `Notepad`, `Paint`, `Calculator`, `File Explorer`, `Settings`, `Terminal`, `Word`, `Excel`, `PowerPoint`, `Downloads`, `Desktop`.
+### 4. Windows Automation, Tools & Scheduling
+- **28 Registered Tools** across app discovery/launch (`app_launcher.py`), browser/YouTube/Maps (`browser_tools.py`), IATA flight booking (`flight_tools.py`), multi-format file creation (`file_tools.py`), GUI input automation (`computer_tools.py`), symbolic/AST math & calculus (`math_tools.py`), emergency protocols (`emergency_tools.py`), reminders (`reminder_tools.py`), and Windows system controls (`system_tools.py`).
+- **Strictly User-Defined Reminders**: Backed by SQLite + APScheduler (3-second polling) synced to the Windows clock.
 
-### 5. Multi-Format File Generation & Dictation
-- Generates complete working files: `TXT`, `MD`, `PY`, `JS`, `TS`, `HTML`, `CSS`, `SQL`, `JSON`, `CSV`, `DOCX`, `PPTX`, `XLSX`.
-- Includes **Dictation Mode**: continuous speech-to-text recording, formatting into Word documents or code.
-- Overwrite safety protection: warns before overwriting existing files.
-
-### 6. Strictly User-Defined Reminders
-- Reminders are strictly user-defined and anchored to the local system clock.
-- If no time is specified (*"Remind me to submit assignment"*), AURA asks *"When should I remind you?"*.
-- Background scheduler checks reminders every 3 seconds and fires push alerts + speech notifications.
-
-### 7. SIH Inclusive Accessibility
-- **High-Contrast Mode**: Crisp black/cyan color scheme.
-- **Large Text Mode**: Enlarged UI fonts.
-- **OpenDyslexic Font**: Dyslexia-friendly reading.
-- **Voice-First Mode**: Automatic spoken readouts with speech interruption (barge-in).
-- **Simplified UI Mode**: Low cognitive load layout.
+### 5. Inclusive Accessibility & Carbon-Crimson-Silver UI
+- **High-Contrast Black / Silver / Red Theme** with metallic chrome gradients and red pulse/scanline telemetry.
+- **Large Text**, **OpenDyslexic Font**, **Voice-First Mode** (Edge-TTS + Windows SAPI fallback with instant Speech Barge-In), and **Simplified UI Mode**.
 
 ---
 
@@ -101,52 +91,53 @@ Users can speak or type naturally without memorizing commands:
 
 ### Prerequisites
 - Windows 10 / 11
-- Python 3.10+
-- Node.js 18+ (for building frontend)
+- Python 3.11+
+- Node.js 18+ (optional; prebuilt assets are included in `frontend/dist/`)
 
 ### 1. Configure Environment
-Copy `.env.example` to `.env` and set your OpenRouter API key (optional for online mode):
-```bash
+Copy `.env.example` to `.env` and optionally add your `GEMINI_API_KEY` or `OPENROUTER_API_KEY` (works offline without keys via the Autonomous Knowledge Engine):
+```powershell
 copy .env.example .env
 ```
 
-### 2. Start AURA
-Double-click `run_aura.bat` or run:
+### 2. Start ARHIA
+Run via PowerShell or batch launcher:
 ```powershell
-.\run_aura.bat
+.\run_arhiea.ps1
 ```
-Or via PowerShell:
+Or launch the FastAPI server directly:
 ```powershell
-python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
 Open **http://127.0.0.1:8000** in your browser.
 
 ---
 
-## 🧪 Testing Commands (SIH Evaluation)
+## 🧪 Verification & Testing
 
-| Command | Expected Action |
+Run the automated pytest suite (71 unit, router, auth, emergency, flight, knowledge, vision, and API endpoint tests):
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests/ -v
+```
+
+| Test Prompt | Expected Action |
 |---|---|
+| `"Brake failure!"` / `"How to do CPR?"` | Opens Emergency Center with offline protocol |
 | `"What time is it?"` | Reads exact Windows system clock |
 | `"What date is today?"` | Reads current system day and date |
 | `"Open Chrome"` | Launches Google Chrome |
-| `"Open Paint and draw a house"` | Launches MS Paint and draws a house on canvas |
-| `"Play Believer by Imagine Dragons"` | Opens and plays track on YouTube |
-| `"Give me directions to Bangalore Airport"` | Opens Google Maps with auto-resolved origin |
-| `"Create a Python calculator on my Desktop"` | Generates working `calculator.py` on Desktop |
-| `"Turn on the camera"` | Activates webcam feed & displays `CAMERA ACTIVE` HUD |
-| `"What do you see?"` | Analyzes environment & populates visual memory |
-| `"Where is the clock?"` | Answers from remembered spatial visual memory |
-| `"Is there a person in front of me?"` | Runs local person presence detector |
-| `"Remind me to submit assignment"` | Asks: *"When should I remind you?"* |
-| `"Remind me tomorrow at 5 PM to submit assignment"` | Sets reminder & starts live countdown |
-| `"Start dictation"` | Begins continuous transcription |
-| `"Goodbye"` | Speaks farewell & closes AURA application safely |
+| `"Play Believer by Imagine Dragons"` | Opens YouTube playback card |
+| `"Book a flight to Delhi tomorrow"` | Runs multi-turn IATA flight booking redirect |
+| `"Create a Python calculator on my Desktop"` | Generates `calculator.py` on Desktop |
+| `"Turn on the camera"` / `"What do you see?"` | Activates webcam HUD & updates visual memory |
+| `"Where is my phone?"` | Queries spatial visual memory |
+| `"Remind me tomorrow at 5 PM to submit assignment"` | Schedules user-defined reminder |
+| `"Remember that my blood group is O+"` | Saves fact into Neural Brain SQLite memory |
 
 ---
 
 ## 🔒 Safety & Privacy Principles
-1. **No Unrestricted Shell**: Actions run through a typed, validated tool registry.
-2. **Local Vision Processing**: No continuous video uploaded to cloud; frames processed selectively.
-3. **Graceful Self-Shutdown**: AURA only terminates its own processes, never triggering Windows OS shutdowns.
-4. **Offline Capability**: Core features (clock, app launching, files, local person detection, pyttsx3 speech, reminders) run 100% offline.
+1. **Typed Tool Execution**: System actions execute through a validated `@registry.register` tool registry.
+2. **No Raw Video Retention**: Camera processing extracts semantic spatial metadata without archiving video streams.
+3. **Graceful Self-Shutdown**: Only stops assistant services/threads cleanly without triggering OS shutdown.
+4. **Offline Resilience**: Emergency protocols, CPR metronome, clock, math engine, file tools, ONNX vision, SAPI speech, seeded brain knowledge, and Indian state vector boundary cache (`shapes_cache.json`) operate offline.

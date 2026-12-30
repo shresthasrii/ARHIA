@@ -57,3 +57,7 @@ SU.zip
 
 # Emergency SOS generated reports
 ARHIEA_SOS_REPORT_*.txt
+
+# Root Vite optimization cache
+.vite/
+
