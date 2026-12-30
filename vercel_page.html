@@ -1,0 +1,540 @@
+<!DOCTYPE html><html lang="en"><head><script data-agent-native-chunk-recovery-bootstrap>(()=>{
+const queryParam="__agentNativeChunkRecovery";
+const queryValue="1";
+const cacheBusterParam="__agentNativeChunkRecoveryRequest";
+const pathSuffix="/__agent-native-chunk-recovery";
+const originalHashParam="__agentNativeRecoveryOriginalHash";
+const reloadKey="__agentNativeStaleChunkReloadAt";
+const warmupAttr="data-agent-native-route-warmup";
+const externalEmbedKey="__AGENT_NATIVE_EXTERNAL_EMBED";
+const exhaustedKey="__agentNativeStaleChunkRecoveryExhausted";
+const exhaustedEvent="agent-native:stale-chunk-recovery-exhausted";
+document.addEventListener("error",event=>{
+const target=event.target;
+const tag=target?.tagName?.toUpperCase();
+const failedModuleScript=tag==="SCRIPT"&&target.type?.toLowerCase()==="module";
+const failedModulePreload=tag==="LINK"&&/(?:^|\s)modulepreload(?:\s|$)/i.test(target.getAttribute?.("rel")||target.rel||"")&&!target.hasAttribute?.(warmupAttr);
+if(!failedModuleScript&&!failedModulePreload||/AgentNativeDesktop/i.test(navigator.userAgent))return;
+const url=new URL(location.href);
+const embed=window[externalEmbedKey];
+const failedUrl=String((failedModuleScript?target.src:target.href)||"");
+const isOwn=origin=>typeof origin==="string"&&origin!==""&&failedUrl.startsWith(origin+"/");
+if(failedUrl&&!isOwn(url.origin)&&!isOwn(embed&&embed.origin))return;
+if(embed){
+if(!window[exhaustedKey]){
+const detail={reason:"external-embed"};
+window[exhaustedKey]=detail;
+if(typeof window.dispatchEvent==="function"&&typeof CustomEvent==="function")window.dispatchEvent(new CustomEvent(exhaustedEvent,{detail}));
+}
+return;
+}
+if(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
+if(url.pathname.endsWith(pathSuffix)||url.pathname.endsWith(pathSuffix+"/")||url.searchParams.get(queryParam)===queryValue)return;
+const now=Date.now();
+let last=Number(window[reloadKey])||0;
+try{
+last=Math.max(last,Number(sessionStorage.getItem(reloadKey))||0);
+if(last>0&&now-last<=10000)return;
+sessionStorage.setItem(reloadKey,String(now));
+}catch{
+last=Number(window[reloadKey])||0;
+if(last>0&&now-last<=10000)return;
+}
+window[reloadKey]=now;
+const originalHash=url.hash;
+const trailingSlash=url.pathname.endsWith("/")?"/":"";
+const routePath=trailingSlash?url.pathname.slice(0,-1):url.pathname;
+url.pathname=(routePath==="/"?"":routePath)+pathSuffix+trailingSlash;
+url.searchParams.delete(queryParam);
+url.searchParams.delete(cacheBusterParam);
+const recoveryHash=new URLSearchParams();
+recoveryHash.set(cacheBusterParam,now.toString(36));
+recoveryHash.set(originalHashParam,originalHash);
+url.hash=recoveryHash.toString();
+location.assign(url.href);
+event.stopImmediatePropagation();
+},true);
+})();</script><script data-agent-native-session-bootstrap="1">(function __anEarlySessionBootstrap() {
+  if (window.__agentNativeSessionBootstrap) return;
+  var sessionHintCookieName = "";
+  var hasSessionHint = document.cookie.split(";").some(function (cookie) {
+    var entry = cookie.trim();
+    var separator = entry.indexOf("=");
+    if (separator < 1 || entry.slice(separator + 1) !== "1") return false;
+    var name = entry.slice(0, separator);
+    return sessionHintCookieName
+      ? name === sessionHintCookieName
+      : name === "an_session_hint" ||
+          (name.indexOf("an_session_") === 0 && name.endsWith("_hint"));
+  });
+  if (!hasSessionHint) return;
+  var controller = typeof AbortController === "function"
+    ? new AbortController()
+    : null;
+  var timeoutId = setTimeout(function () {
+    if (controller) controller.abort();
+  }, 15000);
+  var requestInit = {
+    credentials: "same-origin",
+    cache: "no-store",
+    headers: { Accept: "application/json" }
+  };
+  if (controller) requestInit.signal = controller.signal;
+  try { window["__agentNativeSessionBootstrapInvalidation"] = window.localStorage.getItem("agent-native:session-invalidated") || ""; } catch (error) { window["__agentNativeSessionBootstrapInvalidation"] = ""; }
+  window["__agentNativeSessionBootstrapTransport"] = (function(t){try{var k=Symbol.for("agent-native.fetch.transport");for(var i=0;i<16;i++){if(typeof t!=="function")break;var m=t[k];if(typeof m!=="function")break;t=m()}return t}catch(e){return undefined}})(fetch);
+  window.__agentNativeSessionBootstrap = fetch("/_agent-native/auth/session", requestInit).then(function (response) {
+    if (!response.ok) return { state: "unavailable", status: response.status };
+    return response.json().then(function (value) {
+      return { state: "available", value: value };
+    }, function () {
+      return { state: "unavailable", status: response.status };
+    });
+  }).catch(function () {
+    return { state: "unavailable" };
+  }).finally(function () {
+    clearTimeout(timeoutId);
+    window["__agentNativeSessionBootstrapAnsweredAt"] = Date.now();
+  });
+})();</script><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/><meta name="theme-color" content="#18181B"/><meta name="mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/><meta name="apple-mobile-web-app-title" content="App"/><link rel="icon" type="image/svg+xml" href="/favicon.svg"/><link rel="apple-touch-icon" href="/icon-180.svg"/><title>Uttarakhand — A Journey Within</title><meta name="description" content="Discover the landscapes, stories and places of Uttarakhand."/><link rel="modulepreload" href="/assets/manifest-7f11e00f.js"/><link rel="modulepreload" href="/assets/entry.client-BWpS7vHL.js"/><link rel="modulepreload" href="/assets/react-B8IZ02wI.js"/><link rel="modulepreload" href="/assets/api-path-CvyrURO4.js"/><link rel="modulepreload" href="/assets/client-BXMKfmWK.js"/><link rel="modulepreload" href="/assets/react-dom-0ZK-Lw7i.js"/><link rel="modulepreload" href="/assets/hooks-BskCFQ-3.js"/><link rel="modulepreload" href="/assets/components-Cd-SBqwo.js"/><link rel="modulepreload" href="/assets/components-DAGmGP43.js"/><link rel="modulepreload" href="/assets/jsx-runtime-fBfwind-.js"/><link rel="modulepreload" href="/assets/preload-helper-CZgWQFsJ.js"/><link rel="modulepreload" href="/assets/root-CNwZonnM.js"/><link rel="modulepreload" href="/assets/analytics-CvtOe1Ds.js"/><link rel="modulepreload" href="/assets/session-replay-endpoint-CTg4wCDh.js"/><link rel="modulepreload" href="/assets/browser-tab-id-rOaVNif0.js"/><link rel="modulepreload" href="/assets/use-action-CCMc0jcd.js"/><link rel="modulepreload" href="/assets/use-change-version-CyOK_lcl.js"/><link rel="modulepreload" href="/assets/theme-family-ChLR5luz.js"/><link rel="modulepreload" href="/assets/use-session-B55QYAAn.js"/><link rel="modulepreload" href="/assets/i18n-L88F02n1.js"/><link rel="modulepreload" href="/assets/shared-BgMVuCTI.js"/><link rel="modulepreload" href="/assets/collapsible-DaACMWWr.js"/><link rel="modulepreload" href="/assets/createReactComponent-C-DRqPhY.js"/><link rel="modulepreload" href="/assets/app-status-BQ6Kvm2b.js"/><link rel="modulepreload" href="/assets/optional-peer-BHoJSOIB.js"/><link rel="modulepreload" href="/assets/en-US-D-uzTsf1.js"/><link rel="modulepreload" href="/assets/_index-B3Tpan0a.js"/><link rel="modulepreload" href="/assets/IconArrowRight-BWy45ZhI.js"/><script>(function(){var root=document.documentElement;var fallback="original";try{var requested=new URLSearchParams(window.location.search).get('theme-family');if(["original"].includes(requested)){root.setAttribute("data-theme-family",requested);root.removeAttribute("data-theme-family-status");return}var value=window.localStorage.getItem("theme-family:__no_app_id__");if(value===null){root.setAttribute("data-theme-family",fallback);root.setAttribute("data-theme-family-status",'awaiting-app-setting');return}if(["original"].includes(value)){root.setAttribute("data-theme-family",value);root.removeAttribute("data-theme-family-status");return}root.setAttribute("data-theme-family",fallback);root.setAttribute("data-theme-family-status",'invalid')}catch(e){root.setAttribute("data-theme-family",fallback);root.setAttribute("data-theme-family-status",'unreadable')}})();
+(function(){function m(){var d={};return{get length(){return Object.keys(d).length},key:function(i){return Object.keys(d)[i]||null},getItem:function(k){k=String(k);return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){d[String(k)]=String(v)},removeItem:function(k){delete d[k]},clear:function(){d={}}}}function s(n){try{var x=window[n],p='__an_storage_probe__';x.setItem(p,'1');x.removeItem(p)}catch(e){try{Object.defineProperty(window,n,{configurable:true,value:m()})}catch(_){}}}s('localStorage');s('sessionStorage');try{var defaultTheme="system";var enableSystem=true;var stored=window.localStorage.getItem('theme');var valid=stored==='light'||stored==='dark'||stored==='system'||stored==='auto';var mode=valid?stored:defaultTheme;if(mode==='auto')mode='system';if(!enableSystem&&mode==='system')mode=defaultTheme==='system'?'light':defaultTheme;if(!valid){window.localStorage.removeItem('theme')}else if(stored!==mode){window.localStorage.setItem('theme',mode)}var prefersDark=enableSystem&&mode==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var resolved=mode==='system'?(prefersDark?'dark':'light'):mode;var root=document.documentElement;root.classList.remove('light','dark');root.classList.add(resolved);root.setAttribute('data-theme',resolved);root.style.colorScheme=resolved;var appearance=window.localStorage.getItem('appearance');var appearanceValid=appearance==='warm'||appearance==='ocean'||appearance==='forest'||appearance==='rose'||appearance==='slate';if(appearanceValid){root.setAttribute('data-appearance',appearance)}else{root.removeAttribute('data-appearance');if(appearance!==null)window.localStorage.removeItem('appearance')}}catch(e){document.documentElement.setAttribute('data-theme-status','unreadable')}})();</script><link rel="stylesheet" href="/assets/global-V5KA6O28.css"/></head><body><script data-agent-native-mcp-widget-boot="1">(function __anMcpWidgetBoot() {
+  try {
+    var w = window;
+    if (w.parent === w) return;
+    var tokenStorageKey = "agent-native:embed-auth-token";
+    var bridgeStorageKey = "agent-native:mcp-chat-bridge";
+    var external = w["__AGENT_NATIVE_EXTERNAL_EMBED"];
+    var storageScopeAvailable = true;
+    
+    var params = new URLSearchParams(w.location.search);
+    var stored = function (key) {
+      if (!storageScopeAvailable) return null;
+      // coercion-ok: denied storage reads as absent, exactly as isEmbedMcpChatBridgeActive does.
+      try { return w.sessionStorage.getItem(key); } catch (e) { return null; }
+    };
+    var token = params.get("__an_embed_token") || stored(tokenStorageKey) || (external && typeof external.token === "string" ? external.token : "");
+    var mode = params.get("embedded");
+    var flag = params.get("__an_mcp_chat_bridge");
+    var externalBridgeActive = external && external.chatBridgeActive === true;
+    if (!token && mode !== "1" && mode !== "true" && !externalBridgeActive) return;
+    var scope = stored(bridgeStorageKey);
+    if (flag === "1" || flag === "true" || externalBridgeActive || (scope && (!token || scope === token))) {
+      document.documentElement.setAttribute("data-agent-native-mcp-widget", "1");
+    }
+  // coercion-ok: the attribute is a first-paint hint; isMcpAppWidgetEmbed sets it again once the app runs.
+  } catch (e) {}
+})();</script><script data-agent-native-session-bootstrap="1">(function __anEarlySessionBootstrap() {
+  if (window.__agentNativeSessionBootstrap) return;
+  var sessionHintCookieName = "";
+  var hasSessionHint = document.cookie.split(";").some(function (cookie) {
+    var entry = cookie.trim();
+    var separator = entry.indexOf("=");
+    if (separator < 1 || entry.slice(separator + 1) !== "1") return false;
+    var name = entry.slice(0, separator);
+    return sessionHintCookieName
+      ? name === sessionHintCookieName
+      : name === "an_session_hint" ||
+          (name.indexOf("an_session_") === 0 && name.endsWith("_hint"));
+  });
+  if (!hasSessionHint) return;
+  var controller = typeof AbortController === "function"
+    ? new AbortController()
+    : null;
+  var timeoutId = setTimeout(function () {
+    if (controller) controller.abort();
+  }, 15000);
+  var requestInit = {
+    credentials: "same-origin",
+    cache: "no-store",
+    headers: { Accept: "application/json" }
+  };
+  if (controller) requestInit.signal = controller.signal;
+  try { window["__agentNativeSessionBootstrapInvalidation"] = window.localStorage.getItem("agent-native:session-invalidated") || ""; } catch (error) { window["__agentNativeSessionBootstrapInvalidation"] = ""; }
+  window["__agentNativeSessionBootstrapTransport"] = (function(t){try{var k=Symbol.for("agent-native.fetch.transport");for(var i=0;i<16;i++){if(typeof t!=="function")break;var m=t[k];if(typeof m!=="function")break;t=m()}return t}catch(e){return undefined}})(fetch);
+  window.__agentNativeSessionBootstrap = fetch("/_agent-native/auth/session", requestInit).then(function (response) {
+    if (!response.ok) return { state: "unavailable", status: response.status };
+    return response.json().then(function (value) {
+      return { state: "available", value: value };
+    }, function () {
+      return { state: "unavailable", status: response.status };
+    });
+  }).catch(function () {
+    return { state: "unavailable" };
+  }).finally(function () {
+    clearTimeout(timeoutId);
+    window["__agentNativeSessionBootstrapAnsweredAt"] = Date.now();
+  });
+})();</script><script data-agent-native-beta-redirect="1">(function __anEarlyBetaRedirect() {
+  if (window.__agentNativeBetaRedirectStarted) return;
+  window.__agentNativeBetaRedirectStarted = true;
+  if (window.parent !== window) return;
+
+  var betaHosts = {"agent-workspace.builder.io":"beta.agent-workspace.builder.io","builder-agent-native-workspace.netlify.app":"beta.agent-workspace.builder.io","analytics.agent-native.com":"beta.analytics.agent-native.com","assets.agent-native.com":"beta.assets.agent-native.com","brain.agent-native.com":"beta.brain.agent-native.com","calendar.agent-native.com":"beta.calendar.agent-native.com","chat.agent-native.com":"beta.chat.agent-native.com","clips.agent-native.com":"beta.clips.agent-native.com","content.agent-native.com":"beta.content.agent-native.com","crm.agent-native.com":"beta.crm.agent-native.com","design.agent-native.com":"beta.design.agent-native.com","dispatch.agent-native.com":"beta.dispatch.agent-native.com","factory.agent-native.com":"beta.factory.agent-native.com","forms.agent-native.com":"beta.forms.agent-native.com","mail.agent-native.com":"beta.mail.agent-native.com","plan.agent-native.com":"beta.plan.agent-native.com","slides.agent-native.com":"beta.slides.agent-native.com"};
+  var hostname = (window.location.hostname || '').toLowerCase().replace(/\.$/, '');
+  var productionHost = hostname.indexOf('beta.') === 0 ? hostname.slice(5) : hostname;
+  var betaHost = betaHosts[productionHost];
+  if (typeof betaHost !== 'string') return;
+
+  var currentUrl;
+  try {
+    currentUrl = new URL(window.location.href);
+  } catch (error) {
+    void error;
+    return;
+  }
+
+  function sessionProbePathFor(url) {
+    var probePath = "/_agent-native/auth/session";
+    var appConfig = window.__AGENT_NATIVE_CONFIG__;
+    if (!appConfig || appConfig.workspaceRuntime !== true) return probePath;
+
+    var frameworkSessionPath = "/_agent-native/auth/session";
+    var frameworkSegment = "_agent-native";
+    var knownWorkspaceMounts = Array.isArray(appConfig.workspaceAppMountPaths)
+      ? appConfig.workspaceAppMountPaths
+      : null;
+    var workspaceMount = '';
+    if (knownWorkspaceMounts) {
+      var mountSegment = url.pathname.split('/').find(function (segment) {
+        return segment;
+      });
+      var candidateWorkspaceMount = mountSegment &&
+        mountSegment !== '_agent-native' &&
+        mountSegment !== frameworkSegment &&
+        mountSegment !== 'api' &&
+        mountSegment !== 'sign-in' &&
+        mountSegment !== 'login' &&
+        mountSegment !== 'signup'
+        ? '/' + mountSegment
+        : '';
+      if (knownWorkspaceMounts.indexOf(candidateWorkspaceMount) !== -1) {
+        workspaceMount = candidateWorkspaceMount;
+      }
+    }
+    if (
+      workspaceMount &&
+      typeof probePath === 'string' &&
+      probePath.endsWith(frameworkSessionPath)
+    ) {
+      var configuredWorkspaceMount = probePath.slice(
+        0,
+        -frameworkSessionPath.length,
+      );
+      if (configuredWorkspaceMount !== workspaceMount) {
+        probePath = workspaceMount + frameworkSessionPath;
+      }
+    }
+    return probePath;
+  }
+
+  // One session read per page: reuse the read the session bootstrap started,
+  // or publish this one in the same shape so the app reuses it. A probe that
+  // targets a different workspace mount than the app reads stays separate.
+  // Resolves to the session body, null when signed out (401/403), or undefined
+  // when the answer is unreadable.
+  function readSessionForProbe(url) {
+    var probePath = sessionProbePathFor(url);
+    var sharesAppRead = probePath === "/_agent-native/auth/session";
+    var read = sharesAppRead ? window.__agentNativeSessionBootstrap : undefined;
+    if (!read) {
+      if (sharesAppRead) try { window["__agentNativeSessionBootstrapInvalidation"] = window.localStorage.getItem("agent-native:session-invalidated") || ""; } catch (error) { window["__agentNativeSessionBootstrapInvalidation"] = ""; }
+      var transport = (function(t){try{var k=Symbol.for("agent-native.fetch.transport");for(var i=0;i<16;i++){if(typeof t!=="function")break;var m=t[k];if(typeof m!=="function")break;t=m()}return t}catch(e){return undefined}})(window.fetch);
+      read = window.fetch(probePath, {
+        credentials: 'same-origin',
+        cache: 'no-store',
+        headers: { 'Accept': 'application/json' }
+      }).then(function (response) {
+        if (!response) return { state: 'unavailable' };
+        if (!response.ok) return { state: 'unavailable', status: response.status };
+        return response.json().then(function (value) {
+          return { state: 'available', value: value };
+        }, function () {
+          return { state: 'unavailable', status: response.status };
+        });
+      }, function () {
+        return { state: 'unavailable' };
+      });
+      if (sharesAppRead) {
+        read = read.then(function (result) {
+          window["__agentNativeSessionBootstrapAnsweredAt"] = Date.now();
+          return result;
+        });
+        window["__agentNativeSessionBootstrapTransport"] = transport;
+        window.__agentNativeSessionBootstrap = read;
+      }
+    }
+    return read.then(function (result) {
+      if (result && result.state === 'available') return result.value;
+      if (result && (result.status === 401 || result.status === 403)) return null;
+      return undefined;
+    });
+  }
+
+  if (betaHost === hostname) {
+    // Older automatic arrivals carry this marker; beta must never send them back to production.
+    if (currentUrl.searchParams.has("agentNativeLaneRedirect")) {
+      currentUrl.searchParams.delete("agentNativeLaneRedirect");
+      try {
+        window.history.replaceState(null, '', currentUrl.toString());
+      } catch (error) {
+        void error;
+      }
+    }
+    return;
+  }
+
+  if (currentUrl.searchParams.get("force") === 'true') {
+    try {
+      window.sessionStorage.setItem("agent-native:force-production", '1');
+    } catch (error) {
+      void error;
+    }
+    return;
+  }
+
+  try {
+    if (window.sessionStorage.getItem("agent-native:force-production") === '1') return;
+  } catch (error) {
+    void error;
+  }
+
+  if (/AgentNativeDesktop/i.test((window.navigator && window.navigator.userAgent) || '')) return;
+
+  var optOutValue = currentUrl.searchParams.get("agentNativeBetaOptOut");
+  if (optOutValue !== null) {
+    var optOutExpiry = Number(optOutValue);
+    if (Number.isFinite(optOutExpiry) && optOutExpiry > Date.now()) {
+      try {
+        window.localStorage.setItem(
+          "agent-native:beta-opt-out-until",
+          String(optOutExpiry),
+        );
+        window.localStorage.removeItem("agent-native:beta-redirect-until");
+      } catch (error) {
+        void error;
+        return;
+      }
+      currentUrl.searchParams.delete("agentNativeBetaOptOut");
+      try {
+        window.history.replaceState(null, '', currentUrl.toString());
+      } catch (error) {
+        void error;
+      }
+      return;
+    }
+
+    currentUrl.searchParams.delete("agentNativeBetaOptOut");
+    try {
+      window.history.replaceState(null, '', currentUrl.toString());
+    } catch (error) {
+      void error;
+    }
+  }
+
+  var storedOptOut;
+  var storedRedirect;
+  try {
+    storedOptOut = window.localStorage.getItem("agent-native:beta-opt-out-until");
+    if (storedOptOut !== null) {
+      var storedOptOutExpiry = Number(storedOptOut);
+      if (Number.isFinite(storedOptOutExpiry) && storedOptOutExpiry > Date.now()) return;
+      window.localStorage.removeItem("agent-native:beta-opt-out-until");
+    }
+    storedRedirect = window.localStorage.getItem("agent-native:beta-redirect-until");
+  } catch (error) {
+    void error;
+    return;
+  }
+
+  var redirectExpiry = Number(storedRedirect);
+  function clearRedirectMarker() {
+    try {
+      window.localStorage.removeItem("agent-native:beta-redirect-until");
+    } catch (error) {
+      void error;
+    }
+  }
+
+  function isSignOutStarted() {
+    if (window.__agentNativeBetaRedirectSignOutStarted === true) return true;
+    try {
+      return window.sessionStorage.getItem("agent-native:beta-redirect-signing-out") === '1';
+    } catch (error) {
+      void error;
+      return false;
+    }
+  }
+
+  if (!Number.isFinite(redirectExpiry) || redirectExpiry <= Date.now()) {
+    if (storedRedirect !== null) clearRedirectMarker();
+    return;
+  }
+
+  if (isSignOutStarted()) return;
+
+  if (typeof window.fetch !== 'function') return;
+
+  readSessionForProbe(currentUrl).then(function (session) {
+    if (session === undefined) return;
+    if (session === null) {
+      clearRedirectMarker();
+      return;
+    }
+    var sessionError = session && typeof session.error === 'string'
+      ? session.error.trim()
+      : '';
+    if (sessionError && sessionError !== 'Not authenticated') return;
+    if (sessionError === 'Not authenticated') {
+      clearRedirectMarker();
+      return;
+    }
+    var email = session && typeof session.email === 'string'
+      ? session.email.trim().toLowerCase()
+      : '';
+    if (!email) return;
+    if (!email.endsWith('@builder.io')) {
+      clearRedirectMarker();
+      return;
+    }
+
+    if (isSignOutStarted()) return;
+
+    var latestUrl;
+    try {
+      latestUrl = new URL(window.location.href);
+    } catch (error) {
+      void error;
+      return;
+    }
+    var latestHostname = (latestUrl.hostname || '').toLowerCase().replace(/\.$/, '');
+    var latestProductionHost = latestHostname.indexOf('beta.') === 0
+      ? latestHostname.slice(5)
+      : latestHostname;
+    if (latestHostname !== hostname || betaHosts[latestProductionHost] !== betaHost) return;
+    if (latestUrl.searchParams.get("force") === 'true') return;
+    var latestOptOut = latestUrl.searchParams.get("agentNativeBetaOptOut");
+    if (latestOptOut !== null && Number(latestOptOut) > Date.now()) return;
+
+    var latestRedirect;
+    try {
+      latestRedirect = window.localStorage.getItem("agent-native:beta-redirect-until");
+    } catch (error) {
+      void error;
+      return;
+    }
+    if (!Number.isFinite(Number(latestRedirect)) || Number(latestRedirect) <= Date.now()) return;
+
+    latestUrl.protocol = 'https:';
+    latestUrl.hostname = betaHost;
+    latestUrl.port = '';
+    latestUrl.searchParams.delete("agentNativeBetaOptOut");
+    if (typeof window["__agentNativeNavigationStarted"] === 'string') return;
+    var laneHref = latestUrl.toString();
+    window["__agentNativeNavigationStarted"] = laneHref;
+    // Same release as navigateForSession: a page still here after the stall
+    // window never left, so the app must not stay held behind the claim.
+    setTimeout(function () {
+      if (window["__agentNativeNavigationStarted"] !== laneHref) return;
+      delete window["__agentNativeNavigationStarted"];
+      if (typeof window.dispatchEvent === 'function') {
+        window.dispatchEvent(new Event("agent-native:session-navigation-released"));
+      }
+    }, 2000);
+    try {
+      window.location.replace(laneHref);
+    } catch (error) {
+      void error;
+    }
+  }).catch(function (error) {
+    void error;
+    // A transient session failure must leave production usable; retry the hint
+    // on a later navigation instead of redirecting without a current session.
+  });
+})();</script><div role="status" aria-label="Loading application" data-agent-native-app-skeleton="true" data-agent-native-app-skeleton-layout="default" style="display:flex;height:var(--agent-native-viewport-height, 100vh);width:100%;overflow:hidden;background-color:hsl(var(--background, 0 0% 100%));color:hsl(var(--foreground, 240 10% 3.9%))"><style>
+        html[data-agent-native-mcp-widget] [data-agent-native-app-skeleton] > :not(style) {
+          display: none !important;
+        }
+        [data-agent-native-skeleton-block] {
+          animation: an-app-shell-skeleton-pulse 1.2s ease-in-out infinite;
+        }
+        @keyframes an-app-shell-skeleton-pulse {
+          0%, 100% { opacity: 0.45; }
+          50% { opacity: 0.85; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          [data-agent-native-skeleton-block] { animation: none; }
+        }
+        [data-agent-native-app-skeleton-gallery-grid] {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        @media (min-width: 40rem) {
+          [data-agent-native-app-skeleton-gallery-grid] {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+        }
+        @media (min-width: 64rem) {
+          [data-agent-native-app-skeleton-gallery-grid] {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+          }
+        }
+        @media (min-width: 80rem) {
+          [data-agent-native-app-skeleton-gallery-grid] {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+          }
+        }
+        [data-agent-native-app-skeleton-launchpad-grid] {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        @media (max-width: 767px) {
+          [data-agent-native-app-skeleton-launchpad-grid] {
+            grid-template-columns: minmax(0, 1fr);
+          }
+        }
+        [data-agent-native-skeleton-dashboard-grid] {
+          grid-template-columns: minmax(0, 1fr) 320px;
+        }
+        @media (max-width: 1279px) {
+          [data-agent-native-skeleton-dashboard-grid] {
+            grid-template-columns: minmax(0, 1fr);
+          }
+          [data-agent-native-skeleton-dashboard-focus] {
+            border-left: 0;
+            border-top: 1px solid hsl(var(--border, 240 5.9% 90%));
+            padding: 24px 0 0;
+          }
+        }
+        @container agent-native-main (max-width: 979px) {
+          [data-agent-native-mail-inspector] { display: none !important; }
+        }
+        [data-agent-native-mail-header]::-webkit-scrollbar { display: none; }
+        @media (max-width: 767px) {
+          [data-agent-native-app-skeleton-sidebar] { display: none !important; }
+          [data-agent-native-mail-list] { width: 100% !important; }
+          [data-agent-native-app-skeleton-layout="mail"] [data-agent-native-mail-list] { flex: 1; }
+        }
+        @media (max-width: 639px) {
+          [data-agent-native-mail-sender] { width: 100px !important; }
+          [data-agent-native-mail-label] { display: none !important; }
+        }
+        @media (min-width: 640px) {
+          [data-agent-native-mail-list] > div { min-height: 38px !important; }
+        }
+      </style><aside data-agent-native-app-skeleton-sidebar="true" aria-hidden="true" style="display:flex;width:var(--chat-sidebar-width, 248px);flex-shrink:0;flex-direction:column;gap:16px;background-color:hsl(var(--sidebar-background, var(--background, 0 0% 100%)));padding:16px"><span aria-hidden="true" data-agent-native-skeleton-block="true" style="display:block;background-color:hsl(var(--sidebar-foreground, var(--foreground, 240 10% 3.9%)) / 12%);border-radius:6px;opacity:0.7;width:132px;height:32px"></span><div style="display:flex;flex-direction:column;gap:10px"><span aria-hidden="true" data-agent-native-skeleton-block="true" style="display:block;background-color:hsl(var(--sidebar-foreground, var(--foreground, 240 10% 3.9%)) / 12%);border-radius:6px;opacity:0.7;width:68%;height:14px"></span><span aria-hidden="true" data-agent-native-skeleton-block="true" style="display:block;background-color:hsl(var(--sidebar-foreground, var(--foreground, 240 10% 3.9%)) / 12%);border-radius:6px;opacity:0.7;width:82%;height:14px"></span><span aria-hidden="true" data-agent-native-skeleton-block="true" style="display:block;background-color:hsl(var(--sidebar-foreground, var(--foreground, 240 10% 3.9%)) / 12%);border-radius:6px;opacity:0.7;width:96%;height:14px"></span><span aria-hidden="true" data-agent-native-skeleton-block="true" style="display:block;background-color:hsl(var(--sidebar-foreground, var(--foreground, 240 10% 3.9%)) / 12%);border-radius:6px;opacity:0.7;width:68%;height:14px"></span><span aria-hidden="true" data-agent-native-skeleton-block="true" style="display:block;background-color:hsl(var(--sidebar-foreground, var(--foreground, 240 10% 3.9%)) / 12%);border-radius:6px;opacity:0.7;width:82%;height:14px"></span><span aria-hidden="true" data-agent-native-skeleton-block="true" style="display:block;background-color:hsl(var(--sidebar-foreground, var(--foreground, 240 10% 3.9%)) / 12%);border-radius:6px;opacity:0.7;width:96%;height:14px"></span></div></aside><div style="display:flex;min-width:0;flex:1;flex-direction:column"><header aria-hidden="true" style="display:flex;height:48px;flex-shrink:0;align-items:center;gap:12px;padding:0 16px"><span aria-hidden="true" data-agent-native-skeleton-block="true" style="display:block;background-color:hsl(var(--muted, 240 5% 96.1%));border-radius:8px;opacity:0.7;width:32px;height:32px"></span><span aria-hidden="true" data-agent-native-skeleton-block="true" style="display:block;background-color:hsl(var(--muted, 240 5% 96.1%));border-radius:6px;opacity:0.7;width:128px;height:14px"></span><div style="flex:1"></div><span aria-hidden="true" data-agent-native-skeleton-block="true" style="display:block;background-color:hsl(var(--muted, 240 5% 96.1%));border-radius:8px;opacity:0.7;width:32px;height:32px"></span><span aria-hidden="true" data-agent-native-skeleton-block="true" style="display:block;background-color:hsl(var(--muted, 240 5% 96.1%));border-radius:8px;opacity:0.7;width:32px;height:32px"></span></header><section aria-hidden="true" style="display:flex;width:100%;max-width:960px;flex:1;flex-direction:column;gap:12px;margin:0 auto;padding:24px"><span aria-hidden="true" data-agent-native-skeleton-block="true" style="display:block;background-color:hsl(var(--muted, 240 5% 96.1%));border-radius:6px;opacity:0.7;width:38%;height:28px;margin-bottom:8px"></span><span aria-hidden="true" data-agent-native-skeleton-block="true" style="display:block;background-color:hsl(var(--muted, 240 5% 96.1%));border-radius:6px;opacity:0.7;width:24%;height:14px;margin-bottom:16px"></span><div style="display:flex;align-items:center;gap:12px"><span aria-hidden="true" data-agent-native-skeleton-block="true" style="display:block;background-color:hsl(var(--muted, 240 5% 96.1%));border-radius:8px;opacity:0.7;width:32px;height:32px"></span><div style="display:flex;flex:1;flex-direction:column;gap:8px"><span aria-hidden="true" data-agent-native-skeleton-block="true" style="display:block;background-color:hsl(var(--muted, 240 5% 96.1%));border-radius:6px;opacity:0.7;width:52%;height:12px"></span><span aria-hidden="true" data-agent-native-skeleton-block="true" style="display:block;background-color:hsl(var(--muted, 240 5% 96.1%));border-radius:6px;opacity:0.7;width:34%;height:10px"></span></div></div><div style="display:flex;align-items:center;gap:12px"><span aria-hidden="true" data-agent-native-skeleton-block="true" style="display:block;background-color:hsl(var(--muted, 240 5% 96.1%));border-radius:8px;opacity:0.7;width:32px;height:32px"></span><div style="display:flex;flex:1;flex-direction:column;gap:8px"><span aria-hidden="true" data-agent-native-skeleton-block="true" style="display:block;background-color:hsl(var(--muted, 240 5% 96.1%));border-radius:6px;opacity:0.7;width:64%;height:12px"></span><span aria-hidden="true" data-agent-native-skeleton-block="true" style="display:block;background-color:hsl(var(--muted, 240 5% 96.1%));border-radius:6px;opacity:0.7;width:44%;height:10px"></span></div></div><div style="display:flex;align-items:center;gap:12px"><span aria-hidden="true" data-agent-native-skeleton-block="true" style="display:block;background-color:hsl(var(--muted, 240 5% 96.1%));border-radius:8px;opacity:0.7;width:32px;height:32px"></span><div style="display:flex;flex:1;flex-direction:column;gap:8px"><span aria-hidden="true" data-agent-native-skeleton-block="true" style="display:block;background-color:hsl(var(--muted, 240 5% 96.1%));border-radius:6px;opacity:0.7;width:76%;height:12px"></span><span aria-hidden="true" data-agent-native-skeleton-block="true" style="display:block;background-color:hsl(var(--muted, 240 5% 96.1%));border-radius:6px;opacity:0.7;width:54%;height:10px"></span></div></div><div style="display:flex;align-items:center;gap:12px"><span aria-hidden="true" data-agent-native-skeleton-block="true" style="display:block;background-color:hsl(var(--muted, 240 5% 96.1%));border-radius:8px;opacity:0.7;width:32px;height:32px"></span><div style="display:flex;flex:1;flex-direction:column;gap:8px"><span aria-hidden="true" data-agent-native-skeleton-block="true" style="display:block;background-color:hsl(var(--muted, 240 5% 96.1%));border-radius:6px;opacity:0.7;width:52%;height:12px"></span><span aria-hidden="true" data-agent-native-skeleton-block="true" style="display:block;background-color:hsl(var(--muted, 240 5% 96.1%));border-radius:6px;opacity:0.7;width:64%;height:10px"></span></div></div><div style="display:flex;align-items:center;gap:12px"><span aria-hidden="true" data-agent-native-skeleton-block="true" style="display:block;background-color:hsl(var(--muted, 240 5% 96.1%));border-radius:8px;opacity:0.7;width:32px;height:32px"></span><div style="display:flex;flex:1;flex-direction:column;gap:8px"><span aria-hidden="true" data-agent-native-skeleton-block="true" style="display:block;background-color:hsl(var(--muted, 240 5% 96.1%));border-radius:6px;opacity:0.7;width:64%;height:12px"></span><span aria-hidden="true" data-agent-native-skeleton-block="true" style="display:block;background-color:hsl(var(--muted, 240 5% 96.1%));border-radius:6px;opacity:0.7;width:34%;height:10px"></span></div></div><div style="display:flex;align-items:center;gap:12px"><span aria-hidden="true" data-agent-native-skeleton-block="true" style="display:block;background-color:hsl(var(--muted, 240 5% 96.1%));border-radius:8px;opacity:0.7;width:32px;height:32px"></span><div style="display:flex;flex:1;flex-direction:column;gap:8px"><span aria-hidden="true" data-agent-native-skeleton-block="true" style="display:block;background-color:hsl(var(--muted, 240 5% 96.1%));border-radius:6px;opacity:0.7;width:76%;height:12px"></span><span aria-hidden="true" data-agent-native-skeleton-block="true" style="display:block;background-color:hsl(var(--muted, 240 5% 96.1%));border-radius:6px;opacity:0.7;width:44%;height:10px"></span></div></div></section></div></div><script>((storageKey, restoreKey) => {
+		if (!window.history.state || !window.history.state.key) {
+			let key = Math.random().toString(32).slice(2);
+			window.history.replaceState({ key }, "");
+		}
+		try {
+			let storedY = JSON.parse(sessionStorage.getItem(storageKey) || "{}")[restoreKey || window.history.state.key];
+			if (typeof storedY === "number") window.scrollTo(0, storedY);
+		} catch (error) {
+			console.error(error);
+			sessionStorage.removeItem(storageKey);
+		}
+	})("react-router-scroll-positions", null)</script><script>window.__reactRouterContext = {"basename":"/","future":{"unstable_optimizeDeps":false},"routeDiscovery":{"mode":"initial"},"ssr":true,"isSpaMode":false};window.__reactRouterContext.stream = new ReadableStream({start(controller){window.__reactRouterContext.streamController = controller;}}).pipeThrough(new TextEncoderStream());</script><script type="module" async="">import "/assets/manifest-7f11e00f.js";
+import * as route0 from "/assets/root-CNwZonnM.js";
+import * as route1 from "/assets/_index-B3Tpan0a.js";
+  
+  window.__reactRouterRouteModules = {"root":route0,"routes/_index":route1};
+
+import("/assets/entry.client-BWpS7vHL.js");</script><!--$?--><template id="B:0"></template><!--/$--><script id="_R_">requestAnimationFrame(function(){$RT=performance.now()});</script><div hidden id="S:0"><script>window.__reactRouterContext.streamController.enqueue("[{\"_1\":2,\"_3\":-5,\"_4\":-5},\"loaderData\",{},\"actionData\",\"errors\"]\n");</script><!--$?--><template id="B:1"></template><!--/$--></div><script>$RB=[];$RV=function(a){$RT=performance.now();for(var b=0;b<a.length;b+=2){var c=a[b],e=a[b+1];null!==e.parentNode&&e.parentNode.removeChild(e);var f=c.parentNode;if(f){var g=c.previousSibling,h=0;do{if(c&&8===c.nodeType){var d=c.data;if("/$"===d||"/&"===d)if(0===h)break;else h--;else"$"!==d&&"$?"!==d&&"$~"!==d&&"$!"!==d&&"&"!==d||h++}d=c.nextSibling;f.removeChild(c);c=d}while(c);for(;e.firstChild;)f.insertBefore(e.firstChild,c);g.data="$";g._reactRetry&&requestAnimationFrame(g._reactRetry)}}a.length=0};
+$RC=function(a,b){if(b=document.getElementById(b))(a=document.getElementById(a))?(a.previousSibling.data="$~",$RB.push(a,b),2===$RB.length&&("number"!==typeof $RT?requestAnimationFrame($RV.bind(null,$RB)):(a=performance.now(),setTimeout($RV.bind(null,$RB),2300>a&&2E3<a?2300-a:$RT+300-a)))):b.parentNode.removeChild(b)};$RC("B:0","S:0")</script><div hidden id="S:1"><script>window.__reactRouterContext.streamController.close();</script></div><script>$RC("B:1","S:1")</script></body></html>

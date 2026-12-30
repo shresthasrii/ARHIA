@@ -43,6 +43,8 @@ data/tts_cache/
 .coverage
 htmlcov/
 test*.pdf
+!test.pdf
+!test_chrome.pdf
 
 # OS / IDE files
 .DS_Store
